@@ -1,3 +1,5 @@
+### Piezoresistive Sensor data analysis using AI / ML
+
 Vibration analysis is the process of evaluating the vibration characteristics of a machine or structure.
 Vibration signals convey more information than others for predictive maintenance, a maintenance technique based on the condition of machines. Other techniques are oil (lubricant) analysis, infrared thermography, and sound pattern analysis. Vibration analysis is a key predictive maintenance technique (among others), since it can identify 
 the problem of machines before they become too serious and cause unscheduled downtime . Ref- Lab‑Scale Vibration Analysis Dataset and Baseline Methods 
