@@ -1,5 +1,4 @@
-[README.md](https://github.com/user-attachments/files/28440302/README.md)
-# 🔬 Piezoresistive Sensor Data Analysis using AI / ML
+# Piezoresistive Sensor Data Analysis using AI / ML
 
 > **Research Project @ IIT Gandhinagar** — Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
