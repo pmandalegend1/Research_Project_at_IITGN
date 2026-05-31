@@ -1,104 +1,198 @@
-# Piezoresistive Sensor Data Analysis using AI / ML
+[README.md](https://github.com/user-attachments/files/28440302/README.md)
+# 🔬 Piezoresistive Sensor Data Analysis using AI / ML
+
+> **Research Project @ IIT Gandhinagar** — Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+
+---
 
 ## Introduction
 
-Vibration analysis is the process of evaluating the vibration characteristics of a machine or structure.  
-Vibration signals convey more information than others for predictive maintenance, a maintenance technique based on the condition of machines. Other techniques are oil (lubricant) analysis, infrared thermography, and sound pattern analysis. Vibration analysis is a key predictive maintenance technique (among others), since it can identify the problem of machines before they become too serious and cause unscheduled downtime . Ref- Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning
+Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques — including oil analysis, infrared thermography, and sound pattern analysis — **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
 
-## Most relevant paper acc to current work
+> 📄 **Most Relevant Reference:**
+> *Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* — [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
 
-{Springer} Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning
-Link: https://link.springer.com/article/10.1007/s42417-023-00959-9
+---
+
+## Repository Structure
+
+```
+Research_Project_at_IITGN/
+├── NOTEBOOKS/              # Jupyter notebooks for each pipeline stage
+├── NOTES/                  # Research notes and documentation
+├── RAW SIGNALS PLOTS/      # Visualizations of raw sensor data
+├── REFERENCES/             # Paper references and citations
+├── .gitignore
+└── README.md
+```
+
+---
 
 ## Overall Process Flow
 
-- INCOMING RAW DATA
-- SIMPLE EDA
-- DATA CLEANING AND STUDIES (multiple) (imp)
-- EDA FOR ML (imp)
-- FEATURE EXTRACTION 
-- MODEL TRAINING
-- MODEL OUTPUT AND FIXING
+```
+INCOMING RAW DATA
+      ↓
+SIMPLE EDA
+      ↓
+DATA CLEANING & STUDIES   ← (critical)
+      ↓
+EDA FOR ML                ← (critical)
+      ↓
+FEATURE EXTRACTION
+      ↓
+MODEL TRAINING
+      ↓
+MODEL OUTPUT & FIXING
+```
 
-## STEP 1 [GENERAL APPROACH]
+---
 
-### EDA : Exploratory Data Analysis
+## STEP 1 — Exploratory Data Analysis (EDA)
 
-Initial preview of the data we are to work with. Gives a clear peek into what we are to operate with for obtaining results Also provides insights as to how to go about cleaning the data for the intended purpose, i.e Virational Analysis.
+> Initial preview of the data. Provides insights into how to clean the data for vibrational analysis.
 
-### Steps I implemented here in EDA are:
+### EDA Checklist
 
-1. File imported and read based on the extension  
-2. File overview is shown  
-3. Description of columns  
-4. Check missing values and option for imputation  
-5. Option to swap, rename, reorder, sort columns in the file.  
-6. Check unique values in a column  
-7. View the correlation matrix  
-8. Plot data in any basic plot format  
-9. Outlier detection using boxplots  
+| # | Step |
+|---|------|
+| 1 | Import and read file based on extension |
+| 2 | File overview |
+| 3 | Column descriptions |
+| 4 | Check missing values + imputation options |
+| 5 | Swap / rename / reorder / sort columns |
+| 6 | Check unique values per column |
+| 7 | Correlation matrix |
+| 8 | Basic plot formats |
+| 9 | Outlier detection via boxplots |
 
-## STEP 2 [GENERAL APPROACH]
+---
 
-### Data Cleaning (Signal processing)
+## STEP 2 — Data Cleaning (Signal Processing)
 
-After looking at insights, we now look at how our data is to be cleaned up followed by trying to view the cleaned up signal (cleaned up after removing noise from the signals we had initially obtained in time and resistance format)
+After EDA, raw signals (in time + resistance format) are processed to remove noise.
 
-### Process flow we are implementing after EDA
+### Pipeline
 
 #### 1. Normalization of Resistance
 
-Since different machinery have different Ro, we need to normalize these values.
+Different machinery have different baseline resistance $R_0$, so values are normalized:
 
-```
-Delta R/ Ro = Guage factor * E(t)....... where Strain E(t) = Asin(2*3.14*f*t + PHI)
-```
+$$\frac{\Delta R}{R_0} = \text{Gauge Factor} \times \varepsilon(t), \quad \text{where } \varepsilon(t) = A\sin(2\pi f t + \phi)$$
 
-#### 2. Detrend (removing shift in data)
+#### 2. Detrend — Removing Drift
 
-Since we aim to apply bandpass filter, it assumes incoming data is stationary and there is no drift. So in order to remove any drift, we detrend it by subracting drift calculated from the realtive resistance.
+Bandpass filters assume **stationary** input. Any drift is removed by subtracting the computed trend from the relative resistance signal.
 
-#### 3. Bandpass filtering
+#### 3. Bandpass Filtering
 
-Restricts signal bandwidth strictly to the frequency domain of the cyclical event, eliminating out-of-band noise, thus acting as a polishing for the signals,
+Restricts signal bandwidth strictly to the cyclical event's frequency domain — eliminates out-of-band noise. Acts as a final polish for the signal.
 
-#### 4. Sav-Gol filter
+> *Proof: Digital Butterworth Bandpass Filter*
 
-The Savitzky-Golay (SavGol) filter assumes the underlying signal is continuous and can be accurately approximated by a low order polynomial within a moving time window. It also requires data points to be uniformly spaced.
+#### 4. Savitzky-Golay (SavGol) Filter
 
-1. low frequency baseline preservation  
-2. high frequency noise subtraction  
+Approximates the underlying signal using a **low-order polynomial** within a moving time window.
 
-Assumptions of Sav-Gol are Stationarity, Continous and Oscillatory.  
-Also assumes that the noise is additive, zero-mean, and high-frequency.
+| Property | Detail |
+|---|---|
+| Preserves | Low-frequency baseline |
+| Removes | High-frequency noise |
+| Assumes | Stationarity, continuity, oscillatory nature |
+| Noise model | Additive, zero-mean, high-frequency |
 
-## STEP 3. [CASE HANDLING (based on signal trend /physics)]
+> Requires **uniformly spaced** data points.
 
-### Signal Characterization
+<table>
+<tr>
+<td width="50%">
 
-Upon handling trial data that was a mix of manual vibrations, centrifuge and mobile haptic sensor vibrations.  
-Data from these means were not consistent in terms of signal type and linearity, and had to be classified into its respective type
+**Before Filtering**
 
-### Possible types of incoming signals and suggested methods for filtering
+![Before Filtering](https://github.com/user-attachments/assets/d0af4e94-7753-47a2-b6f3-32e61de09616)
 
-#### 1. General approach mentioned above.
+</td>
+<td width="50%">
 
-proof : Digital Butterworth Bandpass Filter
+**After SavGol + Bandpass**
 
-#### 2. Binary / Switching data signals
+![After Filtering](https://github.com/user-attachments/assets/26e722ae-8ce1-4368-9988-53e03d6e5aa1)
 
-Median filtering, Event extraction [no bandpass or detrending]
+</td>
+</tr>
+</table>
 
-#### 3. Step Signals (linear or non linear)
+---
 
-SavGol filtering is the most apt one.
+## 🧪 STEP 3 — Case Handling (Signal Characterization)
 
-Here global detrending is mathematically invalid, also bandpass filters fail since bandpass needs a low and high pass filter acting as cutoffs which can't be applied for a non AC like signal
+![Signal Characterization Overview](https://github.com/user-attachments/assets/70256f53-11ff-4948-9038-1068e26a2878)
 
-This is proved by Linear Detrending Distortion Proof and Bandpass / High-Pass Filter Decay Proof
+> Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations — each with different signal characteristics requiring unique treatment.
 
-## Other approaches in research papers:
+---
 
-- Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning {Springer} - FFT followed by FILTERING followed by Normalization  
+### Signal Types & Recommended Filters
 
-- Nature - UAV paper's preprocessing pipeline explicitly only uses Bandpass filtering followed by windowing in the stipulated time frame
+#### Type 1 — General Oscillatory Signals
+**Method:** Normalize → Detrend → Bandpass → SavGol
+> *Proof: Digital Butterworth Bandpass Filter*
+
+---
+
+#### Type 2 — Binary / Switching Signals
+**Method:** Median filtering + Event extraction
+> No bandpass or detrending
+
+---
+
+#### Type 3 — Step Signals (Linear or Non-linear)
+
+**Method:** SavGol filtering
+
+![Step Signal Example](https://github.com/user-attachments/assets/322ca86a-faf8-4b7d-a611-41804aaf67aa)
+
+> Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
+>
+> *Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
+
+---
+
+### FFT Filtering
+
+The **Fast Fourier Transform (FFT)** is the most widely used filter for signal processing applications, converting time-domain signals into frequency-domain components.
+
+**Key principles:**
+- Any periodic signal = sum of sine and cosine waves (Fourier basis)
+- Digitizes signal $x$ into $N$ samples with time interval $\Delta t$
+- Computes amplitude + phase coefficients for each frequency component
+- Combines components to reconstruct the original signal
+
+![FFT Example](https://github.com/user-attachments/assets/49e5edcc-deca-4e9b-a208-c0fc83e25c0d)
+
+---
+
+## Validation from Literature
+
+| Paper | Preprocessing Pipeline |
+|---|---|
+| *Springer — Lab-Scale Vibration Analysis* | FFT → Filtering → Normalization |
+| *Nature — UAV Paper* | Bandpass Filtering → Windowing |
+
+> **Key Takeaway:** Every dataset is unique — there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
+
+---
+
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
+
+---
+
+<div align="center">
+  <sub>Research Project at IIT Gandhinagar · Private Repository</sub>
+</div>
