@@ -9,8 +9,17 @@
 
 Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques — including oil analysis, infrared thermography, and sound pattern analysis — **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
 
-> 📄 **Most Relevant Reference:**
-> *Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* — [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
+
+## Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
+
+**Most Relevant Reference:**
+*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* — [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
 
 ---
 
@@ -35,9 +44,10 @@ INCOMING RAW DATA
       ↓
 SIMPLE EDA
       ↓
-DATA CLEANING & STUDIES   ← (critical)
+DATA CLEANING & STUDIES
+(most important step here)
       ↓
-EDA FOR ML                ← (critical)
+EDA FOR ML  
       ↓
 FEATURE EXTRACTION
       ↓
@@ -45,12 +55,12 @@ MODEL TRAINING
       ↓
 MODEL OUTPUT & FIXING
 ```
-
+<img width="1336" height="737" alt="image" src="https://github.com/user-attachments/assets/dcbfa169-3bd2-49ad-92cf-7a4f12d97af8" />
 ---
 
 ## STEP 1 — Exploratory Data Analysis (EDA)
 
-> Initial preview of the data. Provides insights into how to clean the data for vibrational analysis.
+- Initial preview of the data. Provides insights into how to clean the data for vibrational analysis.
 
 ### EDA Checklist
 
@@ -86,13 +96,14 @@ Bandpass filters assume **stationary** input. Any drift is removed by subtractin
 
 #### 3. Bandpass Filtering
 
-Restricts signal bandwidth strictly to the cyclical event's frequency domain — eliminates out-of-band noise. Acts as a final polish for the signal.
-
-> *Proof: Digital Butterworth Bandpass Filter*
+- Restricts signal bandwidth strictly to the cyclical event's frequency domain — eliminates out-of-band noise. Acts as a final polish for the signal.
+- *Proof: Digital Butterworth Bandpass Filter*
 
 #### 4. Savitzky-Golay (SavGol) Filter
 
-Approximates the underlying signal using a **low-order polynomial** within a moving time window.
+- Approximates the underlying signal using a **low-order polynomial** within a moving time window.
+- Requires **uniformly spaced** data points.
+
 
 | Property | Detail |
 |---|---|
@@ -100,8 +111,6 @@ Approximates the underlying signal using a **low-order polynomial** within a mov
 | Removes | High-frequency noise |
 | Assumes | Stationarity, continuity, oscillatory nature |
 | Noise model | Additive, zero-mean, high-frequency |
-
-> Requires **uniformly spaced** data points.
 
 <table>
 <tr>
@@ -124,11 +133,11 @@ Approximates the underlying signal using a **low-order polynomial** within a mov
 
 ---
 
-## 🧪 STEP 3 — Case Handling (Signal Characterization)
+## STEP 3 — Case Handling (Signal Characterization)
+
+Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations — each with different signal characteristics requiring unique treatment.
 
 ![Signal Characterization Overview](https://github.com/user-attachments/assets/70256f53-11ff-4948-9038-1068e26a2878)
-
-> Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations — each with different signal characteristics requiring unique treatment.
 
 ---
 
@@ -136,13 +145,13 @@ Approximates the underlying signal using a **low-order polynomial** within a mov
 
 #### Type 1 — General Oscillatory Signals
 **Method:** Normalize → Detrend → Bandpass → SavGol
-> *Proof: Digital Butterworth Bandpass Filter*
+- Proof: Digital Butterworth Bandpass Filter*
 
 ---
 
 #### Type 2 — Binary / Switching Signals
 **Method:** Median filtering + Event extraction
-> No bandpass or detrending
+- No bandpass or detrending
 
 ---
 
@@ -152,9 +161,8 @@ Approximates the underlying signal using a **low-order polynomial** within a mov
 
 ![Step Signal Example](https://github.com/user-attachments/assets/322ca86a-faf8-4b7d-a611-41804aaf67aa)
 
-> Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
->
-> *Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
+- Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
+- *Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
 
 ---
 
@@ -179,17 +187,7 @@ The **Fast Fourier Transform (FFT)** is the most widely used filter for signal p
 | *Springer — Lab-Scale Vibration Analysis* | FFT → Filtering → Normalization |
 | *Nature — UAV Paper* | Bandpass Filtering → Windowing |
 
-> **Key Takeaway:** Every dataset is unique — there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
-
----
-
-## Tech Stack
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
+-  **Key Takeaway:** Every dataset is unique — there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
 
 ---
 
