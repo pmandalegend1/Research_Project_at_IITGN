@@ -1,12 +1,12 @@
 # Piezoresistive Sensor Data Analysis using AI / ML
 
-> **Research Project @ IIT Gandhinagar** — Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
-
+**Smart Materials Lab, IIT Gandhinagar** - Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+Supervisor - Dr. Bis
 ---
 
 ## Introduction
 
-Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques — including oil analysis, infrared thermography, and sound pattern analysis — **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
+Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
 
 
 ## Tech Stack
@@ -18,7 +18,7 @@ Vibration analysis evaluates the vibration characteristics of a machine or struc
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
 
 **Most Relevant Reference:**
-*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* — [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
+*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* - [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
 
 ---
 
@@ -57,7 +57,7 @@ MODEL OUTPUT & FIXING
 <img width="1336" height="737" alt="image" src="https://github.com/user-attachments/assets/dcbfa169-3bd2-49ad-92cf-7a4f12d97af8" />
 ---
 
-## STEP 1 — Exploratory Data Analysis (EDA)
+## STEP 1 - Exploratory Data Analysis (EDA)
 
 - Initial preview of the data. Provides insights into how to clean the data for vibrational analysis.
 
@@ -77,7 +77,7 @@ MODEL OUTPUT & FIXING
 
 ---
 
-## STEP 2 — Data Cleaning (Signal Processing)
+## STEP 2 - Data Cleaning (Signal Processing)
 
 After EDA, raw signals (in time + resistance format) are processed to remove noise.
 
@@ -89,7 +89,7 @@ Different machinery have different baseline resistance $R_0$, so values are norm
 
 $$\frac{\Delta R}{R_0} = \text{Gauge Factor} \times \varepsilon(t), \quad \text{where } \varepsilon(t) = A\sin(2\pi f t + \phi)$$
 
-#### 2. Detrend — Removing Drift
+#### 2. Detrend - Removing Drift
 
 Bandpass filters assume **stationary** input. Any drift is removed by subtracting the computed trend from the relative resistance signal.
 
@@ -132,7 +132,7 @@ Bandpass filters assume **stationary** input. Any drift is removed by subtractin
 
 ---
 
-## STEP 3 — Case Handling (Signal Characterization)
+## STEP 3 - Case Handling (Signal Characterization)
 
 Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations — each with different signal characteristics requiring unique treatment.
 
@@ -142,19 +142,19 @@ Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile hapt
 
 ### Signal Types & Recommended Filters
 
-#### Type 1 — General Oscillatory Signals
+#### Type 1 - General Oscillatory Signals
 **Method:** Normalize → Detrend → Bandpass → SavGol
 - Proof: Digital Butterworth Bandpass Filter*
 
 ---
 
-#### Type 2 — Binary / Switching Signals
+#### Type 2 - Binary / Switching Signals
 **Method:** Median filtering + Event extraction
 - No bandpass or detrending
 
 ---
 
-#### Type 3 — Step Signals (Linear or Non-linear)
+#### Type 3 - Step Signals (Linear or Non-linear)
 
 **Method:** SavGol filtering
 
@@ -183,8 +183,8 @@ The **Fast Fourier Transform (FFT)** is the most widely used filter for signal p
 
 | Paper | Preprocessing Pipeline |
 |---|---|
-| *Springer — Lab-Scale Vibration Analysis* | FFT → Filtering → Normalization |
-| *Nature — UAV Paper* | Bandpass Filtering → Windowing |
+| *Springer - Lab-Scale Vibration Analysis* | FFT → Filtering → Normalization |
+| *Nature - UAV Paper* | Bandpass Filtering → Windowing |
 
 -  **Key Takeaway:** Every dataset is unique — there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
 
