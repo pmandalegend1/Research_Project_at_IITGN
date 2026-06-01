@@ -185,9 +185,22 @@ The **Fast Fourier Transform (FFT)** is the most widely used filter for signal p
 | *Springer - Lab-Scale Vibration Analysis* | FFT → Filtering → Normalization |
 | *Nature - UAV Paper* | Bandpass Filtering → Windowing |
 
--  **Key Takeaway:** Every dataset is unique — there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
+-  **Key Takeaway:** Every dataset is unique, there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
 
 ---
+
+We clearly take note that it is not feasable to directly implement any paper's filtering method for fulfilling our purpose. Here, I try to model using different filtering techniques, some combinations and newer developments to use the filter that leaves us with the most healthy signal so that it turns out to be the most useful for signal processing. A healthy signal in itself will solve problems that later might need work. We try to use filters that have minimal noise and cleanest interpretable signal. 
+
+A. For Oscillatory type signals
+
+1. Butterworth filter
+2. Wavelet Denoising (db4)
+3. FFT based filter
+
+Further, I took a step forward by trying to see how an ensemble filter out of these 3 filters will work.
+I'm calling this Ensemble Filter : SCAEF
+
+Results: It performed at mid level with none of the individual features performing worse than the baseline. This rather proves that it learns the best of every filter and implies it onto the ultimate filter. The benefit is, a single filter would have some or the other feature that is performing worst. This ensemble technique covered up the weaknesses of each of these individual filters, furthermore contributing to a relatively healthier signal than that which would have been obtained by any single filter.
 
 <div align="center">
   <sub>Research Project at IIT Gandhinagar · Private Repository</sub>
