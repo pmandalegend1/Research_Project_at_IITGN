@@ -1,13 +1,13 @@
 # Piezoresistive Sensor Data Analysis using AI / ML
 
-**Smart Materials Lab, IIT Gandhinagar** - Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
-Supervisor - Dr. Bis
+**Smart Materials Lab, IIT Gandhinagar** 
+Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
 ---
 
 ## Introduction
 
 Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
-
 
 ## Tech Stack
 
@@ -33,7 +33,6 @@ Research_Project_at_IITGN/
 ├── .gitignore
 └── README.md
 ```
-
 ---
 
 ## Overall Process Flow
@@ -89,7 +88,7 @@ Different machinery have different baseline resistance $R_0$, so values are norm
 
 $$\frac{\Delta R}{R_0} = \text{Gauge Factor} \times \varepsilon(t), \quad \text{where } \varepsilon(t) = A\sin(2\pi f t + \phi)$$
 
-#### 2. Detrend - Removing Drift
+#### 2. Detrend for removing drift
 
 Bandpass filters assume **stationary** input. Any drift is removed by subtracting the computed trend from the relative resistance signal.
 
@@ -102,7 +101,6 @@ Bandpass filters assume **stationary** input. Any drift is removed by subtractin
 
 - Approximates the underlying signal using a **low-order polynomial** within a moving time window.
 - Requires **uniformly spaced** data points.
-
 
 | Property | Detail |
 |---|---|
@@ -155,7 +153,6 @@ Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile hapt
 ---
 
 #### Type 3 - Step Signals (Linear or Non-linear)
-
 **Method:** SavGol filtering
 
 ![Step Signal Example](https://github.com/user-attachments/assets/322ca86a-faf8-4b7d-a611-41804aaf67aa)
