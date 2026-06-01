@@ -2,6 +2,7 @@
 
 **Smart Materials Lab, IIT Gandhinagar** 
 Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+---
 Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
 ---
 
