@@ -222,7 +222,7 @@ When a signal is confirmed oscillatory and stationary, a dedicated 4-filter pipe
 
 ### Pre-step: Signal Classification and Linear Detrending
 
-![Signal Classification and Linear Detrending](<img width="1391" height="787" alt="Screenshot 2026-06-06 142050" src="https://github.com/user-attachments/assets/fe299226-2daa-4995-b2bc-96d7b00723b6" />)
+<img width="1391" height="787" alt="Signal Classification and Linear Detrending" src="https://github.com/user-attachments/assets/fe299226-2daa-4995-b2bc-96d7b00723b6" />
 
 Before any filter is applied, the incoming signal is re-checked for stationarity and oscillatory behavior, since outlier removal in earlier steps can alter signal character. A linear detrend is then applied to establish the clean baseline from which all four filters operate.
 
@@ -230,8 +230,7 @@ Before any filter is applied, the incoming signal is re-checked for stationarity
 
 ### Filter 1 - Butterworth Bandpass
 
-![Butterworth Bandpass Filter](<img width="1375" height="784" alt="Screenshot 2026-06-06 142132" src="https://github.com/user-attachments/assets/371a3c93-ecdd-49d0-b0d0-4c77f841f479" />
-)
+<img width="1375" height="784" alt="Butterworth Bandpass Filter" src="https://github.com/user-attachments/assets/371a3c93-ecdd-49d0-b0d0-4c77f841f479" />
 
 The Butterworth filter passes a target frequency band with maximum flatness, meaning no ripple in the passband. It operates in two phases.
 
@@ -247,8 +246,7 @@ where $B = \omega_H - \omega_L$ and $\omega_0 = \sqrt{\omega_L \cdot \omega_H}$.
 
 ### Filter 2 - Wavelet Denoising (db4)
 
-![Wavelet Denoising db4](<img width="1355" height="775" alt="Screenshot 2026-06-06 142144" src="https://github.com/user-attachments/assets/505c7bba-814d-4fd5-b534-d3bee6642235" />
-)
+<img width="1355" height="775" alt="Wavelet Denoising db4" src="https://github.com/user-attachments/assets/505c7bba-814d-4fd5-b534-d3bee6642235" />
 
 Where Butterworth works in frequency space, wavelets operate in time-frequency space, making them sensitive to transient and non-stationary bursts of noise that a bandpass would miss.
 
@@ -268,8 +266,7 @@ Noise level $\sigma$ is estimated via MAD of the finest detail layer. Soft thres
 
 ### Filter 3 - FFT Ideal Bandpass
 
-![FFT Ideal Bandpass](<img width="1386" height="775" alt="Screenshot 2026-06-06 142154" src="https://github.com/user-attachments/assets/50195653-27de-42ff-8e32-2c0848d34f6d" />
-)
+<img width="1386" height="775" alt="FFT Ideal Bandpass" src="https://github.com/user-attachments/assets/50195653-27de-42ff-8e32-2c0848d34f6d" />
 
 The FFT filter converts the signal to frequency space, zeros out everything outside the target band using a binary mask, and converts back via IFFT. No transition bands, no roll-off gradients.
 
@@ -279,8 +276,7 @@ The result is a clean reconstruction with zero time delay. The trade-off is Gibb
 
 ### Concept: Why an Ensemble Filter
 
-![Ensemble Filter Concept](<img width="1351" height="782" alt="Screenshot 2026-06-06 142218" src="https://github.com/user-attachments/assets/5790ebca-dbb4-4a7c-81e0-a48ddeae0491" />
-)
+<img width="1351" height="782" alt="Ensemble Filter Concept" src="https://github.com/user-attachments/assets/5790ebca-dbb4-4a7c-81e0-a48ddeae0491" />
 
 Each filter carries a structural weakness. Butterworth introduces subtle amplitude roll-off near cutoffs. Wavelet denoising can over-smooth fine periodic detail. FFT hard masking causes ringing at transition edges. Using any single filter means inheriting its failure mode alongside its strengths.
 
@@ -293,8 +289,7 @@ The ensemble treats filter selection as an optimization problem solved at runtim
 
 ### Ensemble Filter - Math and Fusion
 
-![Ensemble Filter Math](<img width="1342" height="784" alt="Screenshot 2026-06-06 142236" src="https://github.com/user-attachments/assets/e4df0b1c-8224-485b-8e83-b3cf6410a4f2" />
-)
+<img width="1342" height="784" alt="Ensemble Filter Math" src="https://github.com/user-attachments/assets/e4df0b1c-8224-485b-8e83-b3cf6410a4f2" />
 
 **Step 1 - Score each filter by SNR:**
 
@@ -312,8 +307,7 @@ Filters with negative SNR are automatically zeroed out. The output is a SNR-prop
 
 ### Filter Evaluation Results
 
-![Filter Evaluation Metrics](<img width="1281" height="769" alt="Screenshot 2026-06-06 142244" src="https://github.com/user-attachments/assets/f25db52c-91e8-47da-a145-100006f9fe79" />
-)
+<img width="1281" height="769" alt="Filter Evaluation Metrics" src="https://github.com/user-attachments/assets/f25db52c-91e8-47da-a145-100006f9fe79" />
 
 | Filter | SNR (dB) | Smoothness Idx | Spectral Entropy | Peak Count |
 |--------|----------|----------------|-----------------|------------|
@@ -328,8 +322,7 @@ The Ensemble leads on SNR while staying balanced across all other metrics. No in
 
 ## STEP 4 - Feature Extraction (Sliding Window)
 
-![Feature Extraction Window Size Comparison](<img width="1392" height="790" alt="Screenshot 2026-06-06 142254" src="https://github.com/user-attachments/assets/c8b18a27-ca68-4c17-9999-d93d5c00724b" />
-)
+<img width="1392" height="790" alt="Feature Extraction Window Size Comparison" src="https://github.com/user-attachments/assets/c8b18a27-ca68-4c17-9999-d93d5c00724b" />
 
 Features are extracted from the cleaned ensemble signal using a sliding window approach, treating each window as a local snapshot of machine behavior.
 
