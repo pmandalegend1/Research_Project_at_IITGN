@@ -1,9 +1,13 @@
+(https://github.com/user-attachments/files/28662399/README.1.md)
 # Piezoresistive Sensor Data Analysis using AI / ML
 
-**Smart Materials Lab, IIT Gandhinagar** 
+**Smart Materials Lab, IIT Gandhinagar**
 Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+
 ---
+
 Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
+
 ---
 
 ## Introduction
@@ -35,6 +39,7 @@ Research_Project_at_IITGN/
 ├── .gitignore
 └── README.md
 ```
+
 ---
 
 ## Overall Process Flow
@@ -47,7 +52,7 @@ SIMPLE EDA
 DATA CLEANING & STUDIES
 (most important step here)
       ↓
-EDA FOR ML  
+EDA FOR ML
       ↓
 FEATURE EXTRACTION
       ↓
@@ -55,12 +60,14 @@ MODEL TRAINING
       ↓
 MODEL OUTPUT & FIXING
 ```
-<img width="1336" height="737" alt="image" src="https://github.com/user-attachments/assets/dcbfa169-3bd2-49ad-92cf-7a4f12d97af8" />
+
+![Process Flow Overview](https://github.com/user-attachments/assets/dcbfa169-3bd2-49ad-92cf-7a4f12d97af8)
+
 ---
 
 ## STEP 1 - Exploratory Data Analysis (EDA)
 
-- Initial preview of the data. Provides insights into how to clean the data for vibrational analysis.
+Initial preview of the data. Provides insights into how to clean the data for vibrational analysis.
 
 ### EDA Checklist
 
@@ -90,19 +97,19 @@ Different machinery have different baseline resistance $R_0$, so values are norm
 
 $$\frac{\Delta R}{R_0} = \text{Gauge Factor} \times \varepsilon(t), \quad \text{where } \varepsilon(t) = A\sin(2\pi f t + \phi)$$
 
-#### 2. Detrend for removing drift
+#### 2. Detrend for Removing Drift
 
 Bandpass filters assume **stationary** input. Any drift is removed by subtracting the computed trend from the relative resistance signal.
 
 #### 3. Bandpass Filtering
 
-- Restricts signal bandwidth strictly to the cyclical event's frequency domain — eliminates out-of-band noise. Acts as a final polish for the signal.
-- *Proof: Digital Butterworth Bandpass Filter*
+Restricts signal bandwidth strictly to the cyclical event's frequency domain, eliminating out-of-band noise. Acts as a final polish for the signal.
+
+*Proof: Digital Butterworth Bandpass Filter*
 
 #### 4. Savitzky-Golay (SavGol) Filter
 
-- Approximates the underlying signal using a **low-order polynomial** within a moving time window.
-- Requires **uniformly spaced** data points.
+Approximates the underlying signal using a **low-order polynomial** within a moving time window. Requires **uniformly spaced** data points.
 
 | Property | Detail |
 |---|---|
@@ -134,41 +141,39 @@ Bandpass filters assume **stationary** input. Any drift is removed by subtractin
 
 ## STEP 3 - Case Handling (Signal Characterization)
 
-Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations — each with different signal characteristics requiring unique treatment.
+Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations, each with different signal characteristics requiring unique treatment.
 
 ![Signal Characterization Overview](https://github.com/user-attachments/assets/70256f53-11ff-4948-9038-1068e26a2878)
 
----
-
-### Signal Types & Recommended Filters
+### Signal Types and Recommended Filters
 
 #### Type 1 - General Oscillatory Signals
-**Method:** Normalize → Detrend → Bandpass → SavGol
-- Proof: Digital Butterworth Bandpass Filter*
 
----
+**Method:** Normalize -> Detrend -> Bandpass -> SavGol
+
+*Proof: Digital Butterworth Bandpass Filter*
 
 #### Type 2 - Binary / Switching Signals
-**Method:** Median filtering + Event extraction
-- No bandpass or detrending
 
----
+**Method:** Median filtering + Event extraction
+
+No bandpass or detrending applied.
 
 #### Type 3 - Step Signals (Linear or Non-linear)
+
 **Method:** SavGol filtering
 
 ![Step Signal Example](https://github.com/user-attachments/assets/322ca86a-faf8-4b7d-a611-41804aaf67aa)
 
-- Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
-- *Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
+Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
 
----
+*Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
 
 ### FFT Filtering
 
 The **Fast Fourier Transform (FFT)** is the most widely used filter for signal processing applications, converting time-domain signals into frequency-domain components.
 
-**Key principles:**
+Key principles:
 - Any periodic signal = sum of sine and cosine waves (Fourier basis)
 - Digitizes signal $x$ into $N$ samples with time interval $\Delta t$
 - Computes amplitude + phase coefficients for each frequency component
@@ -182,25 +187,164 @@ The **Fast Fourier Transform (FFT)** is the most widely used filter for signal p
 
 | Paper | Preprocessing Pipeline |
 |---|---|
-| *Springer - Lab-Scale Vibration Analysis* | FFT → Filtering → Normalization |
-| *Nature - UAV Paper* | Bandpass Filtering → Windowing |
+| *Springer - Lab-Scale Vibration Analysis* | FFT -> Filtering -> Normalization |
+| *Nature - UAV Paper* | Bandpass Filtering -> Windowing |
 
--  **Key Takeaway:** Every dataset is unique, there's no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
+**Key Takeaway:** Every dataset is unique, there is no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
 
 ---
 
-We clearly take note that it is not feasable to directly implement any paper's filtering method for fulfilling our purpose. Here, I try to model using different filtering techniques, some combinations and newer developments to use the filter that leaves us with the most healthy signal so that it turns out to be the most useful for signal processing. A healthy signal in itself will solve problems that later might need work. We try to use filters that have minimal noise and cleanest interpretable signal. 
+It is not feasible to directly implement any paper's filtering method for our purpose. Different filtering techniques, combinations, and newer developments are modelled here to arrive at the filter that leaves the most healthy signal for downstream ML use. A healthy signal in itself solves problems that would otherwise need work later. The filters used aim for minimal noise and the cleanest interpretable signal.
 
-A. For Oscillatory type signals
+For oscillatory type signals, three filters are tested:
 
-1. Butterworth filter
+1. Butterworth Filter
 2. Wavelet Denoising (db4)
-3. FFT based filter
+3. FFT-based Filter
 
-Further, I took a step forward by trying to see how an ensemble filter out of these 3 filters will work.
-I'm calling this Ensemble Filter : SCAEF
+An ensemble of these three filters is further explored, referred to as **SCAEF** (Signal Characterization and Ensemble Filter).
 
-Results: It performed at mid level with none of the individual features performing worse than the baseline. This rather proves that it learns the best of every filter and implies it onto the ultimate filter. The benefit is, a single filter would have some or the other feature that is performing worst. This ensemble technique covered up the weaknesses of each of these individual filters, furthermore contributing to a relatively healthier signal than that which would have been obtained by any single filter.
+**Result:** The ensemble performed at a mid level with none of the individual features performing worse than the baseline. It learns the best of every filter and applies it to the final output. Where a single filter would have some feature performing worst, the ensemble covers up the weaknesses of each individual filter, contributing to a relatively healthier signal than what any single filter alone would produce.
+
+---
+
+## STEP 2b - Custom Signal-Based Filtering (Oscillatory Signals)
+
+When a signal is confirmed oscillatory and stationary, a dedicated 4-filter pipeline is applied. Each filter targets a different noise profile and is evaluated before a final ensemble decision is made.
+
+### Filters Applied
+
+| # | Filter | Core Advantage |
+|---|--------|----------------|
+| 1 | **Butterworth Bandpass** | Better band isolation, minimal noise leakage at cutoffs |
+| 2 | **Wavelet Denoising (db4)** | Reduces structural distortion caused by high-freq noise |
+| 3 | **FFT-based Ideal Bandpass** | Hard frequency masking, zero phase shift |
+| 4 | **Ensemble / SCAEF (SNR-weighted)** | Data-driven blend of all three, cancels individual flaws |
+
+**Evaluation Metrics:** SNR, Smoothness Index, Spectral Entropy, Peak Count
+
+---
+
+### Pre-step: Signal Classification and Linear Detrending
+
+![Signal Classification and Linear Detrending](SLIDE_1_IMAGE_HERE)
+
+Before any filter is applied, the incoming signal is re-checked for stationarity and oscillatory behavior, since outlier removal in earlier steps can alter signal character. A linear detrend is then applied to establish the clean baseline from which all four filters operate.
+
+---
+
+### Filter 1 - Butterworth Bandpass
+
+![Butterworth Bandpass Filter](SLIDE_2_IMAGE_HERE)
+
+The Butterworth filter passes a target frequency band with maximum flatness, meaning no ripple in the passband. It operates in two phases.
+
+**Frequency Domain** - Isolates the band using its transfer function:
+
+$$|H(j\omega)| = \frac{1}{\sqrt{1 + \left(\frac{\omega^2 - \omega_0^2}{\omega \cdot B}\right)^{2n}}}$$
+
+where $B = \omega_H - \omega_L$ and $\omega_0 = \sqrt{\omega_L \cdot \omega_H}$.
+
+**Time Domain** - Applied via a difference equation running forward and backward (`filtfilt`) to achieve zero-phase distortion. The double-pass effectively doubles the filter order to $2n$, sharpening the roll-off without introducing lag.
+
+---
+
+### Filter 2 - Wavelet Denoising (db4)
+
+![Wavelet Denoising db4](SLIDE_3_IMAGE_HERE)
+
+Where Butterworth works in frequency space, wavelets operate in time-frequency space, making them sensitive to transient and non-stationary bursts of noise that a bandpass would miss.
+
+**Decomposition:**
+
+$$C = \psi(x[t]) = \{A_L, D_L, D_{L-1}, \ldots, D_1\}$$
+
+The signal is split into approximation coefficients $A_L$ (low-freq structure) and detail coefficients $D_j$ (high-freq noise candidates) using the Daubechies-4 mother wavelet up to level 6.
+
+**Thresholding and Reconstruction:**
+
+$$\lambda = \sigma\sqrt{2\ln N}, \quad \sigma = \frac{\text{median}(|D_1|)}{0.6745}$$
+
+Noise level $\sigma$ is estimated via MAD of the finest detail layer. Soft thresholding shrinks noisy coefficients toward zero, and an Inverse DWT reconstructs the cleaned signal.
+
+---
+
+### Filter 3 - FFT Ideal Bandpass
+
+![FFT Ideal Bandpass](SLIDE_4_IMAGE_HERE)
+
+The FFT filter converts the signal to frequency space, zeros out everything outside the target band using a binary mask, and converts back via IFFT. No transition bands, no roll-off gradients.
+
+The result is a clean reconstruction with zero time delay. The trade-off is Gibbs phenomenon, ringing artifacts at sharp spectral edges, which is why this filter is not used alone.
+
+---
+
+### Concept: Why an Ensemble Filter
+
+![Ensemble Filter Concept](SLIDE_5_IMAGE_HERE)
+
+Each filter carries a structural weakness. Butterworth introduces subtle amplitude roll-off near cutoffs. Wavelet denoising can over-smooth fine periodic detail. FFT hard masking causes ringing at transition edges. Using any single filter means inheriting its failure mode alongside its strengths.
+
+The ensemble treats filter selection as an optimization problem solved at runtime rather than at design time. It measures which filter is performing best on the current data and weights the blend accordingly.
+
+> *Theoretical grounding: Atkinson et al., Sensors and Actuators A: Physical, 1994 - multi-channel signal averaging for noise cancellation in piezoresistive sensors.*
+> [View Paper](https://www.sciencedirect.com/science/article/abs/pii/0924424794800634)
+
+---
+
+### Ensemble Filter - Math and Fusion
+
+![Ensemble Filter Math](SLIDE_6_IMAGE_HERE)
+
+**Step 1 - Score each filter by SNR:**
+
+$$\text{SNR}_{\text{dB}} = 10\log_{10}\left(\frac{\frac{1}{N}\sum y[n]^2}{\frac{1}{N}\sum(x[n]-y[n])^2 + \epsilon}\right)$$
+
+A higher SNR means the filter retained more signal while removing more noise. The $\epsilon$ term prevents division-by-zero.
+
+**Step 2 - Compute normalized weights and fuse:**
+
+$$w_i = \frac{\max(0,\, \text{SNR}_i)}{\sum_j \max(0,\, \text{SNR}_j)}, \qquad \hat{x}[n] = \sum_i w_i\, y_i[n]$$
+
+Filters with negative SNR are automatically zeroed out. The output is a SNR-proportional weighted average across all three filters.
+
+---
+
+### Filter Evaluation Results
+
+![Filter Evaluation Metrics](SLIDE_7_IMAGE_HERE)
+
+| Filter | SNR (dB) | Smoothness Idx | Spectral Entropy | Peak Count |
+|--------|----------|----------------|-----------------|------------|
+| Butterworth | 7.715 | 0.000013 | 5.6457 | 182 |
+| Wavelet db4 | 1.136 | 0.000007 | 5.3953 | 104 |
+| FFT Bandpass | 7.772 | 0.000016 | 5.6716 | 189 |
+| **Ensemble** | **7.866** | **0.000013** | **5.6455** | **178** |
+
+The Ensemble leads on SNR while staying balanced across all other metrics. No individual filter performed worse than the detrended baseline. Wavelet scores the lowest smoothness index but at the cost of a significantly lower SNR, meaning it over-smooths signal content alongside noise. The Ensemble compensates by reducing Wavelet's weight contribution automatically.
+
+---
+
+## STEP 4 - Feature Extraction (Sliding Window)
+
+![Feature Extraction Window Size Comparison](SLIDE_8_IMAGE_HERE)
+
+Features are extracted from the cleaned ensemble signal using a sliding window approach, treating each window as a local snapshot of machine behavior.
+
+**Features extracted per window:** Mean, Std, RMS, Skew, Kurtosis, Slope, Diff Mean, Diff Std, Peak-to-Peak
+
+### Window Configuration
+
+| Parameter | Small Window (size=5, overlap=1) | Larger Window (size=10, overlap=5) |
+|---|---|---|
+| Time Resolution | High, captures rapid changes | Moderate, smoother trends |
+| Feature Noise | Higher variance per window | More stable, averaged features |
+| Window Count | More windows (~75) | Fewer windows (~55) |
+| Best for | Transient / impulsive faults | Sustained / periodic faults |
+
+Window size and overlap are tunable based on the expected fault frequency and available signal length. Larger overlap increases window count without collecting new data, which is useful for small datasets.
+
+---
 
 <div align="center">
   <sub>Research Project at IIT Gandhinagar · Private Repository</sub>
