@@ -222,7 +222,7 @@ When a signal is confirmed oscillatory and stationary, a dedicated 4-filter pipe
 
 ### Pre-step: Signal Classification and Linear Detrending
 
-![Signal Classification and Linear Detrending](<img width="1377" height="785" alt="image" src="https://github.com/user-attachments/assets/d5125902-b423-4505-afda-5be4b97778b7" />)
+![Signal Classification and Linear Detrending](<img width="1391" height="787" alt="Screenshot 2026-06-06 142050" src="https://github.com/user-attachments/assets/fe299226-2daa-4995-b2bc-96d7b00723b6" />)
 
 Before any filter is applied, the incoming signal is re-checked for stationarity and oscillatory behavior, since outlier removal in earlier steps can alter signal character. A linear detrend is then applied to establish the clean baseline from which all four filters operate.
 
