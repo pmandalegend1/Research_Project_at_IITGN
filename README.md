@@ -1,13 +1,10 @@
 (https://github.com/user-attachments/files/28662399/README.1.md)
 # Piezoresistive Sensor Data Analysis using AI / ML
 
-**Smart Materials Lab, IIT Gandhinagar**
+## Smart Materials Lab, IIT Gandhinagar**
 Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
----
-
-Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
-
+## Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
 ---
 
 ## Introduction
