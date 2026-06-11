@@ -24,7 +24,7 @@
   <br>
   Prof @ IIT GN, Chem. Engg. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Research Scholar @ IIT GN
   <br>
-  <a href="https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="https://scholar.google.com/citations?hl=en&user=w1C_y9oAAAAJ" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
+  <a href="[https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en](https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ)" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="[https://scholar.google.com/citations?hl=en&user=w1C_y9oAAAAJ](https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ)" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
 </div>
 
 ---
@@ -39,40 +39,20 @@ This project focuses on building a machine learning pipeline for fault classific
 
 ## Tech Stack
 
-<table>
-<tr>
-<td valign="top">
-
 **Core Libraries**  
-<br>
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white"><br>
-<img src="https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white"><br>
-<img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white">
-
-</td>
-<td valign="top">
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
 
 **Data Visualization**  
-<br>
-<img src="https://img.shields.io/badge/Matplotlib-3776AB?style=flat&logo=python&logoColor=white">
-
-</td>
-<td valign="top">
+![Matplotlib](https://img.shields.io/badge/Matplotlib-3776AB?style=flat&logo=python&logoColor=white)
 
 **Machine Learning**  
-<br>
-<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white">
-
-</td>
-<td valign="top">
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
 
 **Development**  
-<br>
-<img src="https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white">
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
 
-</td>
-</tr>
-</table>
 ---
 
 ## Methodology
