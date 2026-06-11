@@ -2,60 +2,45 @@
 
 ## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
-<table align="center" style="margin: 0 auto; width: 100%; max-width: 900px; border-collapse: collapse; border: none; text-align: center;">
+# Piezoresistive Sensor Data Analysis using AI / ML
 
-<tr style="border: none;">
-<td colspan="2" align="center" style="border: none; padding-bottom: 40px;">
-<img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="140" style="height: 140px; vertical-align: middle; margin-right: 40px;" alt="IITGN Logo Header" />
-<img src="https://github.com/user-attachments/assets/8081355f-517a-460c-aea7-3237b1ee6939" height="140" style="height: 140px; vertical-align: middle;" alt="SML Lab Logo" />
-</td>
-</tr>
+## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
-<tr style="border: none;">
+# Piezoresistive Sensor Data Analysis using AI / ML
 
-<!-- Dr. Biswajit Saha -->
-<td align="center" style="border: none; width: 50%; padding: 10px; vertical-align: top;">
-<img src="https://github.com/user-attachments/assets/181ba5d7-ddd3-4cc3-bb99-49d3efc8195d"
-     width="140" height="140"
-     style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;"
-     alt="Dr. Biswajit Saha" />
-
-<br />
-<strong>Dr. Biswajit Saha</strong>
-
-<p style="margin: 4px 0;">Prof @ IIT GN Chemical Engg</p>
-
-<a href="https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en"
-   target="_blank"
-   style="font-weight: bold; text-decoration: underline;">
-   Google Scholar Profile
-</a>
-</td>
-
-<!-- Mrs. Kosha Vaishnav -->
-<td align="center" style="border: none; width: 50%; padding: 10px; vertical-align: top;">
-<img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf"
-     width="140" height="140"
-     style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;"
-     alt="Mrs. Kosha Vaishnav" />
-
-<br />
-<strong>Mrs. Kosha Vaishnav</strong>
-
-<p style="margin: 4px 0;">Research Scholar at IITGN, Chemical Engineering</p>
-
-<a href="https://scholar.google.com/citations?hl=en&user=w1C_y9oAAAAJ"
-   target="_blank"
-   style="font-weight: bold; text-decoration: underline;">
-   Google Scholar Profile
-</a>
-</td>
-
-</tr>
-
-</table>
+## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
 ---
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="140" style="height: 140px; vertical-align: middle; margin-right: 40px;" alt="IITGN Logo Header" />
+  <img src="https://github.com/user-attachments/assets/aa9cbb22-48cf-49c3-8606-21af64776968" height="140" style="height: 140px; vertical-align: middle;" alt="SMLiitgn" />
+
+  <br><br><br>
+
+  <h3>Project Supervisors</h3>
+
+  <br>
+
+  <img src="https://github.com/user-attachments/assets/3a801b7d-2ea8-4440-8e17-239be02a6ab4" width="140" height="140" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover;" alt="Dr. Biswajit Saha" />
+  
+  <h4>Dr. Biswajit Saha</h4>
+  Prof @ IIT GN Chemical Engg
+  <br>
+  <a href="https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
+
+  <br><br><br>
+
+  <img src="https://github.com/user-attachments/assets/97e784b7-b1be-4fda-818f-4b42bf236fa5" width="140" height="140" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover;" alt="Mrs. Kosha Vaishnav" />
+  
+  <h4>Mrs. Kosha Vaishnav</h4>
+  Research Scholar at IITGN, Chemical Engineering
+  <br>
+  <a href="https://scholar.google.com/citations?hl=en&user=w1C_y9oAAAAJ" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
+</div>
+
+---
+
 ## Introduction
 
 Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
