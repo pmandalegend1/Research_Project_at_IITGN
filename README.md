@@ -2,38 +2,60 @@
 
 ## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
----
-
 <table align="center" style="margin: 0 auto; width: 100%; max-width: 900px; border-collapse: collapse; border: none; text-align: center;">
-  <tr style="border: none;">
-    <td colspan="2" align="center" style="border: none; padding-bottom: 30px;">
-      <img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="140" style="height: 140px; vertical-align: middle; margin-right: 40px;" alt="IITGN Logo Header" />
-      <img src="https://github.com/user-attachments/assets/8081a35f-517a-460c-aea7-3237b1ee6939" height="140" style="height: 140px; vertical-align: middle;" alt="SML Lab Logo" />
-    </td>
-  </tr>
-  
-  <tr style="border: none;">
-    <td align="center" style="border: none; width: 50%; padding: 10px;">
-      <img src="https://github.com/user-attachments/assets/181ba5d7-dd3d-4cc3-bb99-49d3efc8195d" width="140" height="140" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover;" alt="Dr. Biswajit Saha" />
-    </td>
-    <td align="center" style="border: none; width: 50%; padding: 10px;">
-      <img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf" width="140" height="140" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover;" alt="Mrs. Kosha Vaishnav" />
-    </td>
-  </tr>
+
+<tr style="border: none;">
+<td colspan="2" align="center" style="border: none; padding-bottom: 40px;">
+<img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="140" style="height: 140px; vertical-align: middle; margin-right: 40px;" alt="IITGN Logo Header" />
+<img src="https://github.com/user-attachments/assets/8081355f-517a-460c-aea7-3237b1ee6939" height="140" style="height: 140px; vertical-align: middle;" alt="SML Lab Logo" />
+</td>
+</tr>
+
+<tr style="border: none;">
+
+<!-- Dr. Biswajit Saha -->
+<td align="center" style="border: none; width: 50%; padding: 10px; vertical-align: top;">
+<img src="https://github.com/user-attachments/assets/181ba5d7-ddd3-4cc3-bb99-49d3efc8195d"
+     width="140" height="140"
+     style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;"
+     alt="Dr. Biswajit Saha" />
+
+<br />
+<strong>Dr. Biswajit Saha</strong>
+
+<p style="margin: 4px 0;">Prof @ IIT GN Chemical Engg</p>
+
+<a href="https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en"
+   target="_blank"
+   style="font-weight: bold; text-decoration: underline;">
+   Google Scholar Profile
+</a>
+</td>
+
+<!-- Mrs. Kosha Vaishnav -->
+<td align="center" style="border: none; width: 50%; padding: 10px; vertical-align: top;">
+<img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf"
+     width="140" height="140"
+     style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;"
+     alt="Mrs. Kosha Vaishnav" />
+
+<br />
+<strong>Mrs. Kosha Vaishnav</strong>
+
+<p style="margin: 4px 0;">Research Scholar at IITGN, Chemical Engineering</p>
+
+<a href="https://scholar.google.com/citations?hl=en&user=w1C_y9oAAAAJ"
+   target="_blank"
+   style="font-weight: bold; text-decoration: underline;">
+   Google Scholar Profile
+</a>
+</td>
+
+</tr>
+
 </table>
 
-### Project Supervisors
-
-* **Dr. Biswajit Saha**
-  * Prof @ IIT GN Chemical Engg
-  * [Google Scholar Profile](https://scholar.google.com/citations?user=_KspP2sAAAAJ&hl=en)
-
-* **Mrs. Kosha Vaishnav**
-  * Research Scholar at IITGN, Chem Engg
-  * [Google Scholar Profile](https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ)
-
 ---
-
 ## Introduction
 
 Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
