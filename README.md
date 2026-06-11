@@ -5,7 +5,6 @@
 ---
 
 <table align="center" style="margin: 0 auto; width: 100%; max-width: 900px; border-collapse: collapse; border: none; text-align: center;">
-  <!-- Main Lab Logos Section (Perfectly Side-by-Side and Scaled Up) -->
   <tr style="border: none;">
     <td colspan="2" align="center" style="border: none; padding-bottom: 40px;">
       <img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="150" style="height: 150px; vertical-align: middle; margin-right: 50px;" alt="IITGN Logo Header" />
@@ -13,38 +12,24 @@
     </td>
   </tr>
   
-  <!-- Team Header Heading -->
   <tr style="border: none;">
-    <td colspan="2" align="center" style="border: none; padding-bottom: 25px;">
-      <h3>Project Supervisors</h3>
-    </td>
-  </tr>
-
-  <!-- Profile Cards Grid Section -->
-  <tr style="border: none;">
-    <!-- Dr. Biswajit Saha's Profile Card -->
     <td width="50%" align="center" style="border: none; padding: 10px 20px; vertical-align: top;">
-      <img src="https://github.com/user-attachments/assets/181ba5d7-dd3d-4cc3-bb99-49d3efc8195d" width="100" height="100" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 12px;" alt="Dr. Biswajit Saha"><br>
-      <strong>Dr. Biswajit Saha</strong><br>
-      <span style="color: #666;">Professor @ IIT GN Chemical Engg.</span><br>
-      <a href="https://scholar.google.com/citations?user=_KspP2sAAAAJ&hl=en" target="_blank" style="text-decoration: none; font-weight: bold; display: inline-block; margin-top: 5px;">Google Scholar Profile</a>
+      <img src="https://github.com/user-attachments/assets/181ba5d7-dd3d-4cc3-bb99-49d3efc8195d" width="130" height="130" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;" alt="Dr. Biswajit Saha">
+      <h4>Dr. Biswajit Saha</h4>
+      <h5>Prof @ IIT GN Chemical Engg</h5>
+      <a href="https://scholar.google.com/citations?user=_KspP2sAAAAJ&hl=en" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
     </td>
 
-    <!-- Mrs. Kosha Vaishnav's Profile Card -->
     <td width="50%" align="center" style="border: none; padding: 10px 20px; vertical-align: top;">
-      <img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf" width="100" height="100" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 12px;" alt="Mrs. Kosha Vaishnav"><br>
-      <strong>Mrs. Kosha Vaishnav</strong><br>
-      <span style="color: #666;">Research Scholar at IITGN, Chem Engg.</span><br>
-      <a href="https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ" target="_blank" style="text-decoration: none; font-weight: bold; display: inline-block; margin-top: 5px;">Google Scholar Profile</a>
+      <img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf" width="130" height="130" style="width: 130px; height: 130px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;" alt="Mrs. Kosha Vaishnav">
+      <h4>Mrs. Kosha Vaishnav</h4>
+      <h5>Research Scholar at IITGN, Chem Engg</h5>
+      <a href="https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
     </td>
   </tr>
 </table>
 
 ---
-
-## Introduction
-
-Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
 
 ## Introduction
 
