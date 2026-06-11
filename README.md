@@ -2,14 +2,6 @@
 
 ## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
-# Piezoresistive Sensor Data Analysis using AI / ML
-
-## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
-
-# Piezoresistive Sensor Data Analysis using AI / ML
-
-## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
-
 ---
 
 <div align="center">
