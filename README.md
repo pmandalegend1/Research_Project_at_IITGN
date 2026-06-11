@@ -4,19 +4,16 @@
 
 ## Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://images.weserv.nl?url=https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9&bg=white&h=90">
-    <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9?size=90">
-    <img height="90" alt="IITGN LOGO" src="https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9" />
-  </picture>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://images.weserv.nl?url=https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671&bg=white&h=90">
-    <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671?size=90">
-    <img height="90" alt="SMLiitgn" src="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671" />
-  </picture>
-</div>
+<table width="100%" style="width: 100%; border-collapse: collapse; border: none;">
+  <tr bgcolor="#ffffff" style="background-color: #ffffff !important; border: none;">
+    <td align="left" style="padding: 10px 20px; border: none; background-color: #ffffff !important;">
+      <img height="80" alt="IITGN LOGO" src="https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9" />
+    </td>
+    <td align="right" style="padding: 10px 20px; border: none; background-color: #ffffff !important;">
+      <img height="80" alt="SMLiitgn" src="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671" />
+    </td>
+  </tr>
+</table>
 
 ---
 
