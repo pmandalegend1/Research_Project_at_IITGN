@@ -1,23 +1,36 @@
 # Piezoresistive Sensor Data Analysis using AI / ML
 
-## Smart Materials Lab, IIT Gandhinagar - Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
-## Supervisors — <a href="https://scholar.google.com/citations?user=_KspP2sAAAAJ&hl=en" target="_blank"><img src="https://github.com/user-attachments/assets/181ba5d7-dd3d-4cc3-bb99-49d3efc8195d" height="32" style="height: 32px; vertical-align: middle; border-radius: 50%; margin-right: 6px;" alt="Dr. Biswajit Saha"> Dr. Biswajit Saha ↗</a> &nbsp;|&nbsp; <a href="https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ" target="_blank"><img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf" height="32" style="height: 32px; vertical-align: middle; border-radius: 50%; margin-right: 6px;" alt="Mrs. Kosha Vaishnav"> Mrs. Kosha Vaishnav ↗</a>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" width="400" alt="IITGN Logo Header" />
-</p>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/8081a35f-517a-460c-aea7-3237b1ee6939" width="500" alt="SML Lab Logo" />
-</p>
+<table align="center" style="margin: 0 auto; border-collapse: collapse; border: none;">
+  <tr style="border: none;">
+    <td align="center" style="border: none; padding: 10px 20px; font-size: 1.25em; font-weight: bold;">
+      Supervisors: 
+      &nbsp;&nbsp;
+      <a href="https://scholar.google.com/citations?user=_KspP2sAAAAJ&hl=en" target="_blank">
+        <img src="https://github.com/user-attachments/assets/181ba5d7-dd3d-4cc3-bb99-49d3efc8195d" height="42" style="height: 42px; vertical-align: middle; border-radius: 50%; margin-right: 4px;" alt="Dr. Biswajit Saha"> 
+        Dr. Biswajit Saha [Scholar]
+      </a>
+      &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;
+      <a href="https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ" target="_blank">
+        <img src="https://github.com/user-attachments/assets/199c4a6f-7d1e-48c9-92d7-8f766d3836cf" height="42" style="height: 42px; vertical-align: middle; border-radius: 50%; margin-right: 4px;" alt="Mrs. Kosha Vaishnav"> 
+        Mrs. Kosha Vaishnav [Scholar]
+      </a>
+    </td>
+  </tr>
+  <tr style="border: none;">
+    <td align="center" style="border: none; padding: 25px 0 10px 0;">
+      <img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="110" style="height: 110px; vertical-align: middle; margin-right: 40px;" alt="IITGN Logo Header" />
+      <img src="https://github.com/user-attachments/assets/8081a35f-517a-460c-aea7-3237b1ee6939" height="110" style="height: 110px; vertical-align: middle;" alt="SML Lab Logo" />
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Introduction
 
 Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
-
 ## Tech Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
