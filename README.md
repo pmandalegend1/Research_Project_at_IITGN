@@ -29,8 +29,8 @@ Prof @ IIT GN, Chem. Engg. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 </a>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <a href="https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ" target="_blank" style="font-weight: bold; text-decoration: underline;">
-  Google Scholar Profile
-</a>
+  Google Scholar Profile</a>
+</div>
 
 ---
 
