@@ -10,7 +10,7 @@
 
   <br><br><br>
 
-  <strong>Project Supervisors</strong>
+  <strong>**Project Supervisors**</strong>
 
   <br><br>
 
@@ -22,7 +22,7 @@
 
   <strong>Dr. Biswajit Saha</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mrs. Kosha Vaishnav</strong>
   <br>
-  Prof @ IIT GN Chemical Engg &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Research Scholar at IITGN, Chemical Engineering
+  Prof @ IIT GN, Chem. Engg. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Research Scholar @ IIT GN
   <br>
   <a href="https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <a href="https://scholar.google.com/citations?hl=en&user=w1C_y9oAAAAJ" target="_blank" style="font-weight: bold; text-decoration: underline;">Google Scholar Profile</a>
 </div>
