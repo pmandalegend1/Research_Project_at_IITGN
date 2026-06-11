@@ -4,16 +4,19 @@
 
 ## Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
 
-<table width="100%" style="width: 100%; border-collapse: collapse; border: none;">
-  <tr bgcolor="#ffffff" style="background-color: #ffffff !important; border: none;">
-    <td align="left" style="padding: 10px 20px; border: none; background-color: #ffffff !important;">
-      <img height="80" alt="IITGN LOGO" src="https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9" />
-    </td>
-    <td align="right" style="padding: 10px 20px; border: none; background-color: #ffffff !important;">
-      <img height="80" alt="SMLiitgn" src="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671" />
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/IIT_Gandhinagar-Institution_Partner-ffffff?style=for-the-badge&logo=github&logoColor=black&labelColor=ffffff">
+    <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/IIT_Gandhinagar-Institution_Partner-0055A5?style=for-the-badge&logo=github&logoColor=white">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b5/IIT_Gandhinagar_Logo.svg/1200px-IIT_Gandhinagar_Logo.svg.png" height="60" alt="IITGN" />
+  </picture>
+</div>
+
+<p align="center">
+  <img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b5/IIT_Gandhinagar_Logo.svg/1200px-IIT_Gandhinagar_Logo.svg.png" height="80" alt="IITGN HD Logo" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671" height="80" alt="Smart Materials Lab Logo" />
+</p>
 
 ---
 
