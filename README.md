@@ -31,33 +31,84 @@
 
 ## Introduction
 
-Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
-## Tech Stack
+Vibration analysis is a key technique in predictive maintenance for detecting faults in rotating machinery. By analyzing vibration signals, it is possible to identify anomalies such as imbalance, misalignment, or bearing defects before they lead to system failure.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-3776AB?style=flat&logo=python&logoColor=white)
-
-**Most Relevant Reference:**
-*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* - [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
+This project focuses on building a machine learning pipeline for fault classification using vibration data. The workflow includes signal preprocessing, feature extraction from multiple domains, and training baseline machine learning models for classification.
 
 ---
 
+## Tech Stack
+
+**Core Libraries**
+- ![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+- ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
+- ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
+
+**Data Visualization**
+- ![Matplotlib](https://img.shields.io/badge/Matplotlib-3776AB?style=flat&logo=python&logoColor=white)
+
+**Machine Learning**
+- ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
+
+**Development Environment**
+- ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
+
+---
+
+## Methodology
+
+The project follows a structured pipeline:
+
+1. **Data Acquisition**
+   - Collection of vibration signals from lab-scale machinery datasets
+
+2. **Preprocessing**
+   - Noise filtering  
+   - Signal normalization  
+
+3. **Feature Extraction**
+   - Time-domain features (mean, RMS, variance, etc.)  
+   - Frequency-domain features (FFT-based analysis)  
+
+4. **Model Training**
+   - Classical ML models (e.g., SVM, Random Forest)  
+
+5. **Evaluation**
+   - Accuracy  
+   - Confusion Matrix  
+   - Performance comparison  
+
+---
 ## Repository Structure
 
 ```
 Research_Project_at_IITGN/
-├── NOTEBOOKS/              # Jupyter notebooks for each pipeline stage
-├── NOTES/                  # Research notes and documentation
-├── RAW SIGNALS PLOTS/      # Visualizations of raw sensor data
-├── REFERENCES/             # Paper references and citations
+│
+├── data/
+│   ├── raw/             # Raw vibration signals
+│   └── processed/       # Cleaned and preprocessed data
+│
+├── notebooks/           # Jupyter notebooks for experiments
+│
+├── src/                 # Core pipeline code
+│   ├── preprocessing.py
+│   ├── feature_extraction.py
+│   ├── models.py
+│   └── evaluation.py
+│
+├── results/             # Plots, outputs, metrics
+│
+├── references/          # Research papers and resources
+│
+├── notes/               # Personal notes and observations
+│
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
+**Most Relevant Reference:**
+*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* - [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
 ---
 
 ## Overall Process Flow
