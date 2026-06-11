@@ -4,12 +4,10 @@
 
 ## Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
 
-<table border="0">
-  <tr>
-    <td><img height="120" alt="IITGN LOGO" src="https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9" /></td>
-    <td><img height="120" alt="SMLiitgn" src="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671" /></td>
-  </tr>
-</table>
+<div style="background-color: #ffffff; padding: 15px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box;">
+  <img height="100" alt="IITGN LOGO" src="https://github.com/user-attachments/assets/9cb1168c-f66c-4dd1-b9af-dc5d09af49c9" style="max-height: 100px;" />
+  <img height="100" alt="SMLiitgn" src="https://github.com/user-attachments/assets/af2a1b47-09b5-40cc-bfd4-e5530d703671" style="max-height: 100px;" />
+</div>
 
 ---
 
