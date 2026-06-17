@@ -1,40 +1,136 @@
 # Piezoresistive Sensor Data Analysis using AI / ML
 
-## Smart Materials Lab, IIT Gandhinagar - Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
+## Smart Materials Lab, IIT Gandhinagar: Vibration-based predictive maintenance using piezoresistive sensors, signal processing, and machine learning.
 
-## Supervisor - Dr. Biswajit Saha, Mrs. Kosha Navnit Vaishnav
+---
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/154a2f05-a8f0-48a8-9f50-bb968133db4e" height="140" style="height: 140px; vertical-align: middle; margin-right: 40px;" alt="IITGN Logo Header" />
+  <img src="https://github.com/user-attachments/assets/aa9cbb22-48cf-49c3-8606-21af64776968" height="140" style="height: 140px; vertical-align: middle;" alt="SMLiitgn" />
+
+  <br><br><br>
+
+  <strong>**Project Supervisors**</strong>
+
+  <br><br>
+
+  <img src="https://github.com/user-attachments/assets/3a801b7d-2ea8-4440-8e17-239be02a6ab4" width="140" height="140" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover;" alt="Dr. Biswajit Saha" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/97e784b7-b1be-4fda-818f-4b42bf236fa5" width="140" height="140" style="width: 140px; height: 140px; border-radius: 50%; object-fit: cover;" alt="Mrs. Kosha Vaishnav" />
+
+  <br><br>
+
+  <strong>Dr. Biswajit Saha</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <strong>Mrs. Kosha Vaishnav</strong>
+  <br>
+Prof @ IIT GN, Chem. Engg. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Research Scholar @ IIT GN
+<br>
+<a href="https://scholar.google.com/citations?user=KspP2sAAAAAJ&hl=en" target="_blank" style="font-weight: bold; text-decoration: underline;">
+  Google Scholar Profile
+</a>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://scholar.google.com/citations?hl=en&user=wlC_y9oAAAAJ" target="_blank" style="font-weight: bold; text-decoration: underline;">
+  Google Scholar Profile</a>
+</div>
+
 ---
 
 ## Introduction
 
-Vibration analysis evaluates the vibration characteristics of a machine or structure. Among predictive maintenance techniques, including oil analysis, infrared thermography and sound pattern analysis, **vibration analysis** stands out for its ability to identify machine faults before they escalate into unscheduled downtime.
+Vibration analysis is a key technique in predictive maintenance for detecting faults in rotating machinery. By analyzing vibration signals, it is possible to identify anomalies such as imbalance, misalignment, or bearing defects before they lead to system failure.
 
-## Tech Stack
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)
-![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-3776AB?style=flat&logo=python&logoColor=white)
-
-**Most Relevant Reference:**
-*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* - [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
+This project focuses on building a machine learning pipeline for fault classification using vibration data. The workflow includes signal preprocessing, feature extraction from multiple domains, and training baseline machine learning models for classification.
 
 ---
 
+## Tech Stack
+
+<table>
+<tr>
+<td>
+
+**Core**  
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white">
+<img src="https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white">
+<img src="https://img.shields.io/badge/SciPy-8CAAE6?style=flat&logo=scipy&logoColor=white">
+
+</td>
+<td>
+
+**Visualization**  
+<img src="https://img.shields.io/badge/Matplotlib-3776AB?style=flat&logo=python&logoColor=white">
+
+</td>
+<td>
+
+**ML**  
+<img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white">
+
+</td>
+<td>
+
+**Dev**  
+<img src="https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white">
+
+</td>
+</tr>
+</table>
+
+---
+
+## Methodology
+
+The project follows a structured pipeline:
+
+1. **Data Acquisition**
+   - Collection of vibration signals from lab-scale machinery datasets
+
+2. **Preprocessing**
+   - Noise filtering  
+   - Signal normalization  
+
+3. **Feature Extraction**
+   - Time-domain features (mean, RMS, variance, etc.)  
+   - Frequency-domain features (FFT-based analysis)  
+
+4. **Model Training**
+   - Classical ML models (e.g., SVM, Random Forest)  
+
+5. **Evaluation**
+   - Accuracy  
+   - Confusion Matrix  
+   - Performance comparison  
+
+---
 ## Repository Structure
 
 ```
 Research_Project_at_IITGN/
-├── NOTEBOOKS/              # Jupyter notebooks for each pipeline stage
-├── NOTES/                  # Research notes and documentation
-├── RAW SIGNALS PLOTS/      # Visualizations of raw sensor data
-├── REFERENCES/             # Paper references and citations
+│
+├── data/
+│   ├── raw/             # Raw vibration signals
+│   └── processed/       # Cleaned and preprocessed data
+│
+├── notebooks/           # Jupyter notebooks for experiments
+│
+├── src/                 # Core pipeline code
+│   ├── preprocessing.py
+│   ├── feature_extraction.py
+│   ├── models.py
+│   └── evaluation.py
+│
+├── results/             # Plots, outputs, metrics
+│
+├── references/          # Research papers and resources
+│
+├── notes/               # Personal notes and observations
+│
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
+**Most Relevant Reference:**
+*Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* - [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
 ---
 
 ## Overall Process Flow
