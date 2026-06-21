@@ -458,29 +458,24 @@ Bands with `SNR_band_dB` above a threshold are flagged as justifiable signal con
 
 ### Example Run - Trial 3 (Centrifuge)
 
-<!-- IMAGE 1: 01_linear_detrend_baseline.png -->
-<img width="" height="" alt="Linear Detrend Baseline" src="" />
+<img width="1189" height="390" alt="01_linear_detrend_baseline" src="https://github.com/user-attachments/assets/da8bc497-e88a-42e8-88ca-1554b0dd5744" />
 
 Signal loaded at 10.00 Hz sampling rate (2997 samples, 299.60 s duration, 5.00 Hz Nyquist). The oscillatory check passed: 481 zero crossings, stationary mean, not binary-like.
 
 #### Noise Floor
-
-<!-- IMAGE 2: 02_signal_psd_vs_noise_floor.png -->
-<img width="" height="" alt="Signal PSD vs Noise Floor" src="" />
+<img width="1189" height="390" alt="02_signal_psd_vs_noise_floor" src="https://github.com/user-attachments/assets/26d86019-5114-4a37-8fd5-aab0d5246772" />
 
 No OFF-segment was available for this trial, so the fallback floor was used: a flat estimate from the median PSD above 2.50 Hz.
 
 #### CEEMDAN Decomposition
 
-<!-- IMAGE 3: 03_ceemdan_decomposition.png -->
-<img width="" height="" alt="CEEMDAN Decomposition - all IMFs" src="" />
+<img width="1181" height="1605" alt="03_ceemdan_decomposition" src="https://github.com/user-attachments/assets/b894b68c-179f-4c9f-a205-61ff309c31bd" />
 
 CEEMDAN (50 trials) split the detrended signal into 10 IMFs. Reconstruction error between `sum(IMFs)` and the detrended signal was on the order of $10^{-17}$, confirming an exact decomposition.
 
 #### Per-Band Characterization
 
-<!-- IMAGE 4: 04_per_band_characterization_bars.png -->
-<img width="" height="" alt="Per-Band Characterization bar charts" src="" />
+<img width="1590" height="396" alt="04_per_band_characterization_bars" src="https://github.com/user-attachments/assets/61285d67-9688-4683-ac7d-8d86f8ca46aa" />
 
 | IMF | Band (Hz) | SNR (dB) | Energy Fraction | Spectral Entropy | Signal Band |
 |---|---|---|---|---|---|
@@ -499,15 +494,13 @@ CEEMDAN (50 trials) split the detrended signal into 10 IMFs. Reconstruction erro
 
 #### Reconstructed Ensemble Signal
 
-<!-- IMAGE 5: 05_final_cleaned_signal_ensemble.png -->
-<img width="" height="" alt="Final cleaned signal - CEEMDAN ensemble" src="" />
+<img width="1189" height="390" alt="05_final_cleaned_signal_ensemble" src="https://github.com/user-attachments/assets/f5a49aa1-5627-467c-b143-83185a4f1727" />
 
 The cleaned signal is the sum of IMF 0 through IMF 7. Energy retained after dropping IMF 8 and IMF 9 was 0.998 of total decomposed energy, meaning the rejected bands carried almost no signal power.
 
 #### Per-Band Feature Extraction
 
-<!-- IMAGE 6: 06_per_band_feature_evolution.png -->
-<img width="" height="" alt="Per-band feature evolution - RMS and dominant frequency" src="" />
+<img width="1389" height="390" alt="06_per_band_feature_evolution" src="https://github.com/user-attachments/assets/78a7f2fd-aa8b-42d5-8447-c3208af5b6ff" />
 
 The same sliding-window time and frequency feature set from STEP 4 is applied separately to each of the eight kept IMFs, using a 10 second window with 5 second overlap. For this trial that produced a feature matrix of 464 rows by 18 columns across the eight bands listed below.
 
