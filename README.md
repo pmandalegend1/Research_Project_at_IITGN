@@ -414,6 +414,128 @@ Filters with negative SNR are automatically zeroed out. The output is a SNR-prop
 
 The Ensemble leads on SNR while staying balanced across all other metrics. No individual filter performed worse than the detrended baseline. Wavelet scores the lowest smoothness index but at the cost of a significantly lower SNR, meaning it over-smooths signal content alongside noise. The Ensemble compensates by reducing Wavelet's weight contribution automatically.
 
+> **Superseded:** the SNR-weighted blend above (SCAEF) was dropped after a flaw was found in its scoring metric. See STEP 2c below.
+
+---
+
+## STEP 2c - Ensemble Signal Decomposition (CEEMDAN)
+
+### Why SCAEF Was Dropped
+
+`estimate_snr` defined signal power as `mean(filtered^2)` and noise power as `mean((raw - filtered)^2)`. That ratio measures power retained over power removed, so a filter that changes the input the least automatically scores the highest SNR and dominates the blend, regardless of whether what it removed was real noise. The metric is self-referential rather than a true SNR, since it is computed entirely from the filter's own input and output with no independent reference for what noise actually looks like.
+
+### New Approach
+
+CEEMDAN (Complete Ensemble Empirical Mode Decomposition with Adaptive Noise) decomposes the signal into a stack of **Intrinsic Mode Functions (IMFs)**. Each IMF occupies its own frequency band, and the sum of all IMFs reconstructs the original signal exactly. Running EMD multiple times on noise-perturbed copies of the signal and averaging the result is itself an ensemble method in the literature, so the term carries over from SCAEF while the circular SNR weighting is removed.
+
+Each IMF is then scored against a **noise-floor reference computed independently of the decomposition**:
+
+| Noise Floor Source | When Used | Method |
+|---|---|---|
+| OFF-segment reference | Machine-off sensor data available for the same trial | Welch PSD of the OFF-segment signal |
+| Estimated flat floor (fallback) | No OFF-segment available yet | Median PSD of the top half of this signal's own spectrum, held flat |
+
+Bands with `SNR_band_dB` above a threshold are flagged as justifiable signal content; the rest are flagged noise-dominated. The cleaned output is the sum of the justifiable bands only, grounded in an external noise reference rather than in how much each filter changed the raw trace.
+
+**Scope:** this step covers decomposition, per-band characterization, and per-band feature extraction only. No ML or prediction happens here. It runs once per ON-segment, after the case-handling step confirms the segment is oscillatory.
+
+---
+
+### Pipeline
+
+| # | Stage | Output |
+|---|-------|--------|
+| 1 | Oscillatory sanity check | Confirms segment is periodic and stationary before decomposing |
+| 2 | Linear detrend | Zero-mean, trend-free baseline for CEEMDAN to operate on |
+| 3 | Noise-floor reference | Welch PSD from OFF-segment or estimated flat floor |
+| 4 | CEEMDAN decomposition | Signal split into IMFs, `sum(IMFs) = detrended signal` |
+| 5 | Per-IMF characterization | Dominant frequency, band edges, SNR vs noise floor, energy fraction |
+| 6 | Band selection | Keep IMFs with `SNR_band_dB > threshold`, drop the rest |
+| 7 | Ensemble reconstruction | Sum of kept IMFs = final cleaned signal |
+| 8 | Per-band feature extraction | Sliding-window time + frequency features, computed separately per kept band |
+
+---
+
+### Example Run - Trial 3 (Centrifuge)
+
+<!-- IMAGE 1: 01_linear_detrend_baseline.png -->
+<img width="" height="" alt="Linear Detrend Baseline" src="" />
+
+Signal loaded at 10.00 Hz sampling rate (2997 samples, 299.60 s duration, 5.00 Hz Nyquist). The oscillatory check passed: 481 zero crossings, stationary mean, not binary-like.
+
+#### Noise Floor
+
+<!-- IMAGE 2: 02_signal_psd_vs_noise_floor.png -->
+<img width="" height="" alt="Signal PSD vs Noise Floor" src="" />
+
+No OFF-segment was available for this trial, so the fallback floor was used: a flat estimate from the median PSD above 2.50 Hz.
+
+#### CEEMDAN Decomposition
+
+<!-- IMAGE 3: 03_ceemdan_decomposition.png -->
+<img width="" height="" alt="CEEMDAN Decomposition - all IMFs" src="" />
+
+CEEMDAN (50 trials) split the detrended signal into 10 IMFs. Reconstruction error between `sum(IMFs)` and the detrended signal was on the order of $10^{-17}$, confirming an exact decomposition.
+
+#### Per-Band Characterization
+
+<!-- IMAGE 4: 04_per_band_characterization_bars.png -->
+<img width="" height="" alt="Per-Band Characterization bar charts" src="" />
+
+| IMF | Band (Hz) | SNR (dB) | Energy Fraction | Spectral Entropy | Signal Band |
+|---|---|---|---|---|---|
+| 0 | 1.357 - 3.639 | 2.38 | 0.1240 | 6.7593 | Yes |
+| 1 | 0.603 - 1.457 | 9.82 | 0.2464 | 5.8396 | Yes |
+| 2 | 0.364 - 0.801 | 12.28 | 0.2193 | 5.1526 | Yes |
+| 3 | 0.170 - 0.371 | 14.67 | 0.1775 | 4.2941 | Yes |
+| 4 | 0.070 - 0.198 | 13.95 | 0.1003 | 3.8512 | Yes |
+| 5 | 0.034 - 0.105 | 15.76 | 0.0903 | 3.3048 | Yes |
+| 6 | 0.020 - 0.062 | 11.65 | 0.0297 | 2.4629 | Yes |
+| 7 | 0.022 - 0.055 | 2.68 | 0.0106 | 0.8567 | Yes |
+| 8 | 0.029 - 0.052 | -16.04 | 0.0016 | 1.7076 | No |
+| 9 | 0.031 - 0.051 | -32.09 | 0.0003 | 0.5117 | No |
+
+`snr_threshold_db = 0.0`, the neutral point where signal power in a band equals noise-floor power in that same band. IMF 8 and IMF 9 fall well below the floor and are dropped; the remaining eight IMFs together account for over 99 percent of decomposed energy.
+
+#### Reconstructed Ensemble Signal
+
+<!-- IMAGE 5: 05_final_cleaned_signal_ensemble.png -->
+<img width="" height="" alt="Final cleaned signal - CEEMDAN ensemble" src="" />
+
+The cleaned signal is the sum of IMF 0 through IMF 7. Energy retained after dropping IMF 8 and IMF 9 was 0.998 of total decomposed energy, meaning the rejected bands carried almost no signal power.
+
+#### Per-Band Feature Extraction
+
+<!-- IMAGE 6: 06_per_band_feature_evolution.png -->
+<img width="" height="" alt="Per-band feature evolution - RMS and dominant frequency" src="" />
+
+The same sliding-window time and frequency feature set from STEP 4 is applied separately to each of the eight kept IMFs, using a 10 second window with 5 second overlap. For this trial that produced a feature matrix of 464 rows by 18 columns across the eight bands listed below.
+
+| Band Label | Frequency Range (Hz) |
+|---|---|
+| IMF0 | 1.357 - 3.639 |
+| IMF1 | 0.603 - 1.457 |
+| IMF2 | 0.364 - 0.801 |
+| IMF3 | 0.170 - 0.371 |
+| IMF4 | 0.070 - 0.198 |
+| IMF5 | 0.034 - 0.105 |
+| IMF6 | 0.020 - 0.062 |
+| IMF7 | 0.022 - 0.055 |
+
+Each row carries an `IMF` and `band_label` tag, so downstream analysis can compare how a given feature, such as RMS or dominant frequency, evolves over time within a single frequency band, or compare the same window across bands.
+
+---
+
+### Outputs Saved Per Run
+
+| File | Contents |
+|---|---|
+| `*_band_characterization.csv` | One row per IMF: SNR, energy fraction, band edges, entropy, smoothness, source file, signal type, noise reference used |
+| `*_band_features.csv` | Per-window time and frequency features for every kept band |
+| `*_ensemble_signal.csv` | The reconstructed cleaned signal, sum of kept IMFs |
+
+All three carry `source_file` and `signal_type` columns for traceability across trials and segments. Once the state-detection step is in place, `segment_id`, `cycle_number`, and `on_duration` columns are to be added when concatenating across segments.
+
 ---
 
 ## STEP 4 - Feature Extraction (Sliding Window)
