@@ -10,7 +10,7 @@
 
   <br><br><br>
 
-  <strong>**Project Supervisors**</strong>
+  <strong>Project Supervisors</strong>
 
   <br><br>
 
@@ -101,6 +101,7 @@ The project follows a structured pipeline:
    - Performance comparison  
 
 ---
+
 ## Repository Structure
 
 ```
@@ -115,8 +116,8 @@ Research_Project_at_IITGN/
 ├── src/                 # Core pipeline code
 │   ├── preprocessing.py
 │   ├── feature_extraction.py
-│   ├── models.py
-│   └── evaluation.py
+│   ├── models.py          # (in progress)
+│   └── evaluation.py      # (in progress)
 │
 ├── results/             # Plots, outputs, metrics
 │
@@ -131,6 +132,7 @@ Research_Project_at_IITGN/
 
 **Most Relevant Reference:**
 *Lab-Scale Vibration Analysis Dataset and Baseline Methods for Machinery Fault Diagnosis with Machine Learning* - [Springer](https://link.springer.com/article/10.1007/s42417-023-00959-9)
+
 ---
 
 ## Overall Process Flow
@@ -227,75 +229,6 @@ Approximates the underlying signal using a **low-order polynomial** within a mov
 </td>
 </tr>
 </table>
-
----
-
-## STEP 3 - Case Handling (Signal Characterization)
-
-Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations, each with different signal characteristics requiring unique treatment.
-
-![Signal Characterization Overview](https://github.com/user-attachments/assets/70256f53-11ff-4948-9038-1068e26a2878)
-
-### Signal Types and Recommended Filters
-
-#### Type 1 - General Oscillatory Signals
-
-**Method:** Normalize -> Detrend -> Bandpass -> SavGol
-
-*Proof: Digital Butterworth Bandpass Filter*
-
-#### Type 2 - Binary / Switching Signals
-
-**Method:** Median filtering + Event extraction
-
-No bandpass or detrending applied.
-
-#### Type 3 - Step Signals (Linear or Non-linear)
-
-**Method:** SavGol filtering
-
-![Step Signal Example](https://github.com/user-attachments/assets/322ca86a-faf8-4b7d-a611-41804aaf67aa)
-
-Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
-
-*Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
-
-### FFT Filtering
-
-The **Fast Fourier Transform (FFT)** is the most widely used filter for signal processing applications, converting time-domain signals into frequency-domain components.
-
-Key principles:
-- Any periodic signal = sum of sine and cosine waves (Fourier basis)
-- Digitizes signal $x$ into $N$ samples with time interval $\Delta t$
-- Computes amplitude + phase coefficients for each frequency component
-- Combines components to reconstruct the original signal
-
-![FFT Example](https://github.com/user-attachments/assets/49e5edcc-deca-4e9b-a208-c0fc83e25c0d)
-
----
-
-## Validation from Literature
-
-| Paper | Preprocessing Pipeline |
-|---|---|
-| *Springer - Lab-Scale Vibration Analysis* | FFT -> Filtering -> Normalization |
-| *Nature - UAV Paper* | Bandpass Filtering -> Windowing |
-
-**Key Takeaway:** Every dataset is unique, there is no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
-
----
-
-It is not feasible to directly implement any paper's filtering method for our purpose. Different filtering techniques, combinations, and newer developments are modelled here to arrive at the filter that leaves the most healthy signal for downstream ML use. A healthy signal in itself solves problems that would otherwise need work later. The filters used aim for minimal noise and the cleanest interpretable signal.
-
-For oscillatory type signals, three filters are tested:
-
-1. Butterworth Filter
-2. Wavelet Denoising (db4)
-3. FFT-based Filter
-
-An ensemble of these three filters is further explored, referred to as **SCAEF** (Signal Characterization and Ensemble Filter).
-
-**Result:** The ensemble performed at a mid level with none of the individual features performing worse than the baseline. It learns the best of every filter and applies it to the final output. Where a single filter would have some feature performing worst, the ensemble covers up the weaknesses of each individual filter, contributing to a relatively healthier signal than what any single filter alone would produce.
 
 ---
 
@@ -414,6 +347,277 @@ Filters with negative SNR are automatically zeroed out. The output is a SNR-prop
 
 The Ensemble leads on SNR while staying balanced across all other metrics. No individual filter performed worse than the detrended baseline. Wavelet scores the lowest smoothness index but at the cost of a significantly lower SNR, meaning it over-smooths signal content alongside noise. The Ensemble compensates by reducing Wavelet's weight contribution automatically.
 
+> **Superseded:** the SNR-weighted blend above (SCAEF) was dropped after a flaw was found in its scoring metric. See STEP 2c below.
+
+---
+
+## STEP 2c - Ensemble Signal Decomposition (CEEMDAN)
+
+### Why SCAEF Was Dropped
+
+`estimate_snr` defined signal power as `mean(filtered^2)` and noise power as `mean((raw - filtered)^2)`. That ratio measures power retained over power removed, so a filter that changes the input the least automatically scores the highest SNR and dominates the blend, regardless of whether what it removed was real noise. The metric is self-referential rather than a true SNR, since it is computed entirely from the filter's own input and output with no independent reference for what noise actually looks like.
+
+### New Approach
+
+CEEMDAN (Complete Ensemble Empirical Mode Decomposition with Adaptive Noise) decomposes the signal into a stack of **Intrinsic Mode Functions (IMFs)**. Each IMF occupies its own frequency band, and the sum of all IMFs reconstructs the original signal exactly. Running EMD multiple times on noise-perturbed copies of the signal and averaging the result is itself an ensemble method in the literature, so the term carries over from SCAEF while the circular SNR weighting is removed.
+
+Each IMF is then scored against a **noise-floor reference computed independently of the decomposition**:
+
+| Noise Floor Source | When Used | Method |
+|---|---|---|
+| OFF-segment reference | Machine-off sensor data available for the same trial | Welch PSD of the OFF-segment signal |
+| Estimated flat floor (fallback) | No OFF-segment available yet | Median PSD of the top half of this signal's own spectrum, held flat |
+
+Bands with `SNR_band_dB` above a threshold are flagged as justifiable signal content; the rest are flagged noise-dominated. The cleaned output is the sum of the justifiable bands only, grounded in an external noise reference rather than in how much each filter changed the raw trace.
+
+**Scope:** this step covers decomposition, per-band characterization, and per-band feature extraction only. No ML or prediction happens here. It runs once per ON-segment, after the case-handling step confirms the segment is oscillatory.
+
+---
+
+### The Math Behind CEEMDAN, Step by Step
+
+<img width="1332" height="742" alt="image" src="https://github.com/user-attachments/assets/ae2b1d4e-58e2-49de-9b2d-77c4bcedf286" />
+
+#### What an IMF actually is
+
+An Intrinsic Mode Function is one clean oscillation extracted from the signal. At every point in time it has a single local frequency, no smaller wiggles riding inside it, and its peaks and troughs sit roughly symmetric around zero. A raw vibration signal is rarely one clean oscillation, it is several real physical oscillations stacked on top of each other plus noise. CEEMDAN's job is to peel that stack apart into its individual layers so each layer can be judged on its own.
+
+#### Process flow, in plain terms
+
+1. Take the detrended signal.
+2. Make many noisy copies of it, each with a different random noise pattern added.
+3. Run standard EMD on every copy, but only keep the first oscillation pulled out of each one.
+4. Average all those first oscillations together. That average is IMF 1.
+5. Subtract IMF 1 from the signal. What is left is the residue.
+6. To get IMF 2, repeat the same averaging trick, but this time the noise added is itself passed through one round of EMD first, so it only disturbs the frequency range still left in the residue.
+7. Keep repeating, each time peeling off one IMF and updating the residue, until what remains barely oscillates at all. That last leftover is the trend.
+8. Add every IMF and the trend back together and you get the original signal back exactly.
+
+#### Formula 1 - Building the first IMF
+
+$$\text{IMF}_1(t) = \frac{1}{I}\sum_{i=1}^{I} E_1\left(x(t) + \varepsilon_0 w^i(t)\right)$$
+
+$E_1(\cdot)$ means "run EMD and give me its first mode." $w^i(t)$ is one random noise realization, $I$ of these are generated (this is the NR, number of realizations, mentioned later). $\varepsilon_0$ controls how loud that noise is.
+
+Why this works: a single noisy copy can have its sifting process get fooled by a random bump and mistake it for a real extremum. But across many independent noisy copies, those random bumps land in different places every time. Averaging cancels them out, while the real oscillation in the signal stays in the same place in every copy, so it survives the average. That is what stops the decomposition from chasing noise as if it were signal.
+
+#### Formula 2 - The residue
+
+$$r_1(t) = x(t) - \text{IMF}_1(t)$$
+
+Whatever is left after removing the first oscillation becomes the input for the next round.
+
+<img width="1330" height="745" alt="image" src="https://github.com/user-attachments/assets/16428d93-8a81-4f91-93f5-7d7e5350aa68" />
+
+#### Formula 3 - Every IMF after the first
+
+$$\text{IMF}_{k+1}(t) = \frac{1}{I}\sum_{i=1}^{I} E_k\left(r_k(t) + \varepsilon_k E_k(w^i(t))\right)$$
+
+This is the part that actually separates CEEMDAN from plain noise-assisted EMD. Notice the noise term is not raw $w^i(t)$ anymore, it is $E_k(w^i(t))$, the noise after being passed through the same EMD stage. That forces the injected noise to live in the same frequency neighborhood that the current residue still occupies. If you kept adding raw broadband noise at every stage instead, you would drag high frequency disturbance into IMFs that should only contain low frequency content, which is exactly the mode mixing problem this method exists to avoid.
+
+$$r_{k+1}(t) = r_k(t) - \text{IMF}_{k+1}(t)$$
+
+#### Formula 4 - Termination and exact reconstruction
+
+The loop stops once the residue has too few peaks and troughs left to fit a meaningful envelope around, usually meaning it has flattened into a slow trend.
+
+$$x(t) = \sum_{k=1}^{K} \text{IMF}_k(t) + r_K(t)$$
+
+Because every step was a plain subtraction, adding everything back gives the original signal back with no approximation error, only floating point rounding. That is the lossless check used in the pipeline (the $10^{-17}$ reconstruction error mentioned in the Trial 3 run).
+
+<img width="1327" height="748" alt="image" src="https://github.com/user-attachments/assets/1bed1275-93f8-4ab0-923c-ed1692553bd3" />
+
+#### Formula 5 - The independent noise floor
+
+Before any IMF can be judged, you need a reference for what "just noise" looks like that has nothing to do with the filter itself. Welch's method gives that.
+
+$$P_m(f) = \frac{1}{LU}\left|\sum_{n=0}^{L-1} x_m[n]\,v[n]\,e^{-j2\pi fn}\right|^2,\qquad U = \frac{1}{L}\sum_{n=0}^{L-1}|v[n]|^2$$
+
+$$S_{\text{noise}}(f) = \frac{1}{M}\sum_{m=1}^{M} P_m(f)$$
+
+A single FFT of one chunk of noise is a noisy, jumpy estimate of the true noise spectrum. Welch's method chops the OFF segment into many overlapping windows, computes a periodogram for each, and averages them. Averaging many noisy estimates of the same underlying quantity brings the variance down, leaving a smooth, trustworthy curve for what background noise power looks like at every frequency.
+
+#### Formula 6 - Scoring each IMF against that floor
+
+$$\text{SNR}_{\text{band},k} = 10\log_{10}\left(\frac{\int_{f_L}^{f_H} S_{\text{IMF}_k}(f)\,df}{\int_{f_L}^{f_H} S_{\text{noise}}(f)\,df}\right)$$
+
+$$\gamma_k = \begin{cases}1 & \text{SNR}_{\text{band},k} > 0\text{ dB}\\0 & \text{otherwise}\end{cases}, \qquad \hat{x}(t)=\sum_k \gamma_k\,\text{IMF}_k(t)$$
+
+Each IMF's own power, integrated only across the band it actually occupies, gets compared to how much power the independent noise floor has in that exact same band. If an IMF is mostly electronic hiss or sensor drift, its power will sit at or below what the noise floor predicts for that range, giving an SNR at or below 0 dB, and it gets dropped. This cannot be gamed by an inactive filter the way `estimate_snr` could, because the denominator here comes from a completely separate measurement, not from comparing the filter's output to its own input.
+
+#### Where this departs from the reference paper
+
+The CEEMDAN-CC paper this is built on screens IMFs using Pearson correlation against a reference signal, the clean waveform for simulated data, or the raw noisy signal as a stand in when no clean reference exists. That works for combustion pressure traces where a synthetic ground truth signal can be built.
+
+There is no equivalent clean reference for the piezoresistive trial data here, and using the raw noisy signal as its own reference brings back a version of the same self referencing problem SCAEF had. That is the reason this pipeline grounds IMF selection in a noise floor (OFF segment Welch PSD, or a high frequency fallback) instead of correlation. It keeps the same core decomposition the paper validates, but swaps the screening rule for one that does not need a clean reference signal to exist.
+
+#### Why NR was set to 50, not 100
+
+The reference paper tested NR = 50, 100, and 200 realizations and found that going from 50 to 200 barely moved the output SNR, RMSE, or PRD in a statistically meaningful way, while computation time roughly quadrupled. They settled on 100 as a balance point. Given that even their own data showed 50 realizations were not significantly worse on accuracy, using 50 here for faster iteration during pipeline development is a reasonable call, not a shortcut that sacrifices much.
+
+#### SCAEF vs CEEMDAN, side by side
+
+| | SCAEF | CEEMDAN |
+|---|---|---|
+| Noise reference | None, compares filter output to its own input | Independent, from OFF segment or high frequency floor |
+| Frequency bands | Fixed by filter design (cutoffs you choose) | Found from the signal's own physical oscillations |
+| Can be gamed by doing nothing | Yes, inactivity scores highest | No, an unchanged band still gets compared to the floor |
+| Mode mixing | Not applicable, not a decomposition method | Actively countered by shaping injected noise through $E_k$ |
+| Output | One blended signal | A set of physically separable frequency bands, each independently usable downstream |
+
+---
+
+### Pipeline
+
+| # | Stage | Output |
+|---|-------|--------|
+| 1 | Oscillatory sanity check | Confirms segment is periodic and stationary before decomposing |
+| 2 | Linear detrend | Zero-mean, trend-free baseline for CEEMDAN to operate on |
+| 3 | Noise-floor reference | Welch PSD from OFF-segment or estimated flat floor |
+| 4 | CEEMDAN decomposition | Signal split into IMFs, `sum(IMFs) = detrended signal` |
+| 5 | Per-IMF characterization | Dominant frequency, band edges, SNR vs noise floor, energy fraction |
+| 6 | Band selection | Keep IMFs with `SNR_band_dB > threshold`, drop the rest |
+| 7 | Ensemble reconstruction | Sum of kept IMFs = final cleaned signal |
+| 8 | Per-band feature extraction | Sliding-window time + frequency features, computed separately per kept band |
+
+---
+
+### Example Run - Trial 3 (Centrifuge)
+
+<img width="1612" height="530" alt="image" src="https://github.com/user-attachments/assets/9a51d106-29d4-412c-9f70-31ac5340a206" />
+
+Signal loaded at 10.00 Hz sampling rate (2997 samples, 299.60 s duration, 5.00 Hz Nyquist). The oscillatory check passed: 481 zero crossings, stationary mean, not binary-like.
+
+#### Noise Floor
+
+<img width="1606" height="514" alt="image" src="https://github.com/user-attachments/assets/e2ea39ea-dbb7-487e-9c0a-a2a6cd7c9599" />
+
+No OFF-segment was available for this trial, so the fallback floor was used: a flat estimate from the median PSD above 2.50 Hz.
+
+#### CEEMDAN Decomposition
+
+<img width="1932" height="1077" alt="image" src="https://github.com/user-attachments/assets/0f419ed2-286a-45e5-afe1-2101696c7712" />
+
+CEEMDAN (50 trials) split the detrended signal into 10 IMFs. Reconstruction error between `sum(IMFs)` and the detrended signal was on the order of $10^{-17}$, confirming an exact decomposition.
+
+#### Per-Band Characterization
+
+<img width="" height="" alt="Per-Band Characterization bar charts" src="" />
+
+| IMF | Band (Hz) | SNR (dB) | Energy Fraction | Spectral Entropy | Signal Band |
+|---|---|---|---|---|---|
+| 0 | 1.357 - 3.639 | 2.38 | 0.1240 | 6.7593 | Yes |
+| 1 | 0.603 - 1.457 | 9.82 | 0.2464 | 5.8396 | Yes |
+| 2 | 0.364 - 0.801 | 12.28 | 0.2193 | 5.1526 | Yes |
+| 3 | 0.170 - 0.371 | 14.67 | 0.1775 | 4.2941 | Yes |
+| 4 | 0.070 - 0.198 | 13.95 | 0.1003 | 3.8512 | Yes |
+| 5 | 0.034 - 0.105 | 15.76 | 0.0903 | 3.3048 | Yes |
+| 6 | 0.020 - 0.062 | 11.65 | 0.0297 | 2.4629 | Yes |
+| 7 | 0.022 - 0.055 | 2.68 | 0.0106 | 0.8567 | Yes |
+| 8 | 0.029 - 0.052 | -16.04 | 0.0016 | 1.7076 | No |
+| 9 | 0.031 - 0.051 | -32.09 | 0.0003 | 0.5117 | No |
+
+`snr_threshold_db = 0.0`, the neutral point where signal power in a band equals noise-floor power in that same band. IMF 8 and IMF 9 fall well below the floor and are dropped; the remaining eight IMFs together account for over 99 percent of decomposed energy.
+
+#### Reconstructed Ensemble Signal
+
+<img width="" height="" alt="Final cleaned signal - CEEMDAN ensemble" src="" />
+
+The cleaned signal is the sum of IMF 0 through IMF 7. Energy retained after dropping IMF 8 and IMF 9 was 0.998 of total decomposed energy, meaning the rejected bands carried almost no signal power.
+
+#### Per-Band Feature Extraction
+
+<!-- IMAGE 6: 06_per_band_feature_evolution.png -->
+<img width="" height="" alt="Per-band feature evolution - RMS and dominant frequency" src="" />
+
+The same sliding-window time and frequency feature set from STEP 4 is applied separately to each of the eight kept IMFs, using a 10 second window with 5 second overlap. For this trial that produced a feature matrix of 464 rows by 18 columns across the eight bands listed below.
+
+| Band Label | Frequency Range (Hz) |
+|---|---|
+| IMF0 | 1.357 - 3.639 |
+| IMF1 | 0.603 - 1.457 |
+| IMF2 | 0.364 - 0.801 |
+| IMF3 | 0.170 - 0.371 |
+| IMF4 | 0.070 - 0.198 |
+| IMF5 | 0.034 - 0.105 |
+| IMF6 | 0.020 - 0.062 |
+| IMF7 | 0.022 - 0.055 |
+
+Each row carries an `IMF` and `band_label` tag, so downstream analysis can compare how a given feature, such as RMS or dominant frequency, evolves over time within a single frequency band, or compare the same window across bands.
+
+---
+
+### Outputs Saved Per Run
+
+| File | Contents |
+|---|---|
+| `*_band_characterization.csv` | One row per IMF: SNR, energy fraction, band edges, entropy, smoothness, source file, signal type, noise reference used |
+| `*_band_features.csv` | Per-window time and frequency features for every kept band |
+| `*_ensemble_signal.csv` | The reconstructed cleaned signal, sum of kept IMFs |
+
+All three carry `source_file` and `signal_type` columns for traceability across trials and segments. Once the state-detection step is in place, `segment_id`, `cycle_number`, and `on_duration` columns are to be added when concatenating across segments.
+
+CEEMDAN is currently the active cleaning method for oscillatory signals and feeds directly into the per-band feature extraction in STEP 4.
+
+---
+
+## STEP 3 - Case Handling (Signal Characterization)
+
+Trial data was a mix of **manual vibrations**, **centrifuge**, and **mobile haptic sensor** vibrations, each with different signal characteristics requiring unique treatment.
+
+![Signal Characterization Overview](https://github.com/user-attachments/assets/70256f53-11ff-4948-9038-1068e26a2878)
+
+### Signal Types and Recommended Filters
+
+#### Type 1 - General Oscillatory Signals
+
+**Method:** Normalize -> Detrend -> Bandpass -> CEEMDAN Ensemble
+
+For stationary oscillatory signals, the full STEP 2b/2c pipeline applies. SCAEF (the SNR-weighted blend of Butterworth, Wavelet, and FFT) was the original approach here but was superseded by CEEMDAN after a flaw was found in its self-referential SNR metric.
+
+#### Type 2 - Binary / Switching Signals
+
+**Method:** Median filtering + Event extraction
+
+No bandpass or detrending applied.
+
+#### Type 3 - Step Signals (Linear or Non-linear)
+
+**Method:** SavGol filtering
+
+![Step Signal Example](https://github.com/user-attachments/assets/322ca86a-faf8-4b7d-a611-41804aaf67aa)
+
+Global detrending is **mathematically invalid** for step signals. Bandpass filters also **fail** here since they require AC-like (oscillatory) input.
+
+*Proved by: Linear Detrending Distortion Proof & Bandpass/High-Pass Filter Decay Proof*
+
+### FFT Filtering
+
+The **Fast Fourier Transform (FFT)** is the most widely used filter for signal processing applications, converting time-domain signals into frequency-domain components.
+
+Key principles:
+- Any periodic signal = sum of sine and cosine waves (Fourier basis)
+- Digitizes signal $x$ into $N$ samples with time interval $\Delta t$
+- Computes amplitude + phase coefficients for each frequency component
+- Combines components to reconstruct the original signal
+
+![FFT Example](https://github.com/user-attachments/assets/49e5edcc-deca-4e9b-a208-c0fc83e25c0d)
+
+---
+
+## Validation from Literature
+
+| Paper | Preprocessing Pipeline |
+|---|---|
+| *Springer - Lab-Scale Vibration Analysis* | FFT -> Filtering -> Normalization |
+| *Nature - UAV Paper* | Bandpass Filtering -> Windowing |
+
+**Key Takeaway:** Every dataset is unique, there is no universal filter. The goal is to **preserve maximum healthy signal** while removing irrelevant noise. Choose filters that fit the physics of your data.
+
+It is not feasible to directly implement any paper's filtering method for our purpose. Different filtering techniques, combinations, and newer developments are modelled here to arrive at the filter that leaves the most healthy signal for downstream ML use. A healthy signal in itself solves problems that would otherwise need work later. The filters used aim for minimal noise and the cleanest interpretable signal.
+
+For oscillatory type signals, three filters were tested — Butterworth, Wavelet Denoising (db4), and FFT-based — before being replaced by CEEMDAN, which avoids the self-referential SNR problem that affected the earlier ensemble (SCAEF).
+
 ---
 
 ## STEP 4 - Feature Extraction (Sliding Window)
@@ -434,6 +638,10 @@ Features are extracted from the cleaned ensemble signal using a sliding window a
 | Best for | Transient / impulsive faults | Sustained / periodic faults |
 
 Window size and overlap are tunable based on the expected fault frequency and available signal length. Larger overlap increases window count without collecting new data, which is useful for small datasets.
+
+---
+
+> **Status:** Steps 1–4 are documented above. EDA for ML, Model Training, and Evaluation are in progress and will be added as the pipeline develops.
 
 ---
 
