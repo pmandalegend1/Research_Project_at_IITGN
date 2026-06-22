@@ -484,28 +484,24 @@ The reference paper tested NR = 50, 100, and 200 realizations and found that goi
 
 ### Example Run - Trial 3 (Centrifuge)
 
-<!-- IMAGE 1: 01_linear_detrend_baseline.png -->
-<img width="" height="" alt="Linear Detrend Baseline" src="" />
+<img width="1612" height="530" alt="image" src="https://github.com/user-attachments/assets/9a51d106-29d4-412c-9f70-31ac5340a206" />
 
 Signal loaded at 10.00 Hz sampling rate (2997 samples, 299.60 s duration, 5.00 Hz Nyquist). The oscillatory check passed: 481 zero crossings, stationary mean, not binary-like.
 
 #### Noise Floor
 
-<!-- IMAGE 2: 02_signal_psd_vs_noise_floor.png -->
-<img width="" height="" alt="Signal PSD vs Noise Floor" src="" />
+<img width="1606" height="514" alt="image" src="https://github.com/user-attachments/assets/e2ea39ea-dbb7-487e-9c0a-a2a6cd7c9599" />
 
 No OFF-segment was available for this trial, so the fallback floor was used: a flat estimate from the median PSD above 2.50 Hz.
 
 #### CEEMDAN Decomposition
 
-<!-- IMAGE 3: 03_ceemdan_decomposition.png -->
-<img width="" height="" alt="CEEMDAN Decomposition - all IMFs" src="" />
+<img width="1932" height="1077" alt="image" src="https://github.com/user-attachments/assets/0f419ed2-286a-45e5-afe1-2101696c7712" />
 
 CEEMDAN (50 trials) split the detrended signal into 10 IMFs. Reconstruction error between `sum(IMFs)` and the detrended signal was on the order of $10^{-17}$, confirming an exact decomposition.
 
 #### Per-Band Characterization
 
-<!-- IMAGE 4: 04_per_band_characterization_bars.png -->
 <img width="" height="" alt="Per-Band Characterization bar charts" src="" />
 
 | IMF | Band (Hz) | SNR (dB) | Energy Fraction | Spectral Entropy | Signal Band |
@@ -525,7 +521,6 @@ CEEMDAN (50 trials) split the detrended signal into 10 IMFs. Reconstruction erro
 
 #### Reconstructed Ensemble Signal
 
-<!-- IMAGE 5: 05_final_cleaned_signal_ensemble.png -->
 <img width="" height="" alt="Final cleaned signal - CEEMDAN ensemble" src="" />
 
 The cleaned signal is the sum of IMF 0 through IMF 7. Energy retained after dropping IMF 8 and IMF 9 was 0.998 of total decomposed energy, meaning the rejected bands carried almost no signal power.
